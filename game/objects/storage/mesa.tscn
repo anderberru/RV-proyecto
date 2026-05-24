@@ -1,0 +1,278 @@
+[gd_scene load_steps=34 format=3 uid="uid://ltse545786pj"]
+
+[ext_resource type="PackedScene" uid="uid://bmbsi5tejnx83" path="res://game/objects/storage/palo.tscn" id="1_skgun"]
+[ext_resource type="PackedScene" uid="uid://c3v8lwlrjh3i2" path="res://game/objects/storage/bola.tscn" id="1_wv2wp"]
+[ext_resource type="Script" uid="uid://bwghowmpug1ud" path="res://game/objects/storage/bola.gd" id="2_atp8o"]
+[ext_resource type="PackedScene" uid="uid://bgi4gu4i48yjo" path="res://assets/balls/10521_Pool-Balls_v1_IT-white.fbx" id="3_5ja70"]
+[ext_resource type="PackedScene" uid="uid://dbduv7d6eorhl" path="res://game/objects/storage/agujero.tscn" id="3_36i7k"]
+[ext_resource type="PackedScene" uid="uid://cay686dfg87js" path="res://assets/balls/10521_Pool-Balls_v1_IT-2_001.fbx" id="5_3a6j4"]
+[ext_resource type="PackedScene" uid="uid://cyqihsow7fa77" path="res://pool_table_mod.tscn" id="5_y2dyn"]
+[ext_resource type="PackedScene" uid="uid://b3pbnqkbon7g1" path="res://assets/balls/10521_Pool-Balls_v1_IT-2_002.fbx" id="6_nxtie"]
+[ext_resource type="PackedScene" uid="uid://curfgajupmqbh" path="res://assets/balls/10521_Pool-Balls_v1_IT-2_003.fbx" id="7_ln3bb"]
+[ext_resource type="PackedScene" uid="uid://cjhjs6mpwx8ck" path="res://assets/balls/10521_Pool-Balls_v1_IT-2_004.fbx" id="8_y6qy2"]
+[ext_resource type="PackedScene" uid="uid://dtimfdo8k1mhh" path="res://assets/balls/10521_Pool-Balls_v1_IT-2_005.fbx" id="9_jtmyo"]
+[ext_resource type="PackedScene" uid="uid://c0h7mvtvr8u51" path="res://assets/balls/10521_Pool-Balls_v1_IT-2_006.fbx" id="10_ln3bb"]
+[ext_resource type="PackedScene" uid="uid://b0jtef4o7rkkx" path="res://assets/balls/10521_Pool-Balls_v1_IT-2_007.fbx" id="11_y6qy2"]
+[ext_resource type="PackedScene" uid="uid://dm7updsb1sadq" path="res://assets/balls/10521_Pool-Balls_v1_IT-2_008.fbx" id="12_jtmyo"]
+[ext_resource type="PackedScene" uid="uid://bj6o7wyv3mfnl" path="res://assets/balls/10521_Pool-Balls_v1_IT-2_009.fbx" id="13_sqhg0"]
+[ext_resource type="PackedScene" uid="uid://hck702d6il7i" path="res://assets/balls/10521_Pool-Balls_v1_IT-2_010.fbx" id="14_4svt8"]
+[ext_resource type="PackedScene" uid="uid://v5swlnw154fm" path="res://assets/balls/10521_Pool-Balls_v1_IT-2_011.fbx" id="15_vl0mg"]
+[ext_resource type="PackedScene" uid="uid://cdd7l7ywqy8c1" path="res://assets/balls/10521_Pool-Balls_v1_IT-2_012.fbx" id="16_4lahq"]
+[ext_resource type="PackedScene" uid="uid://cthxyo1jgil01" path="res://assets/balls/10521_Pool-Balls_v1_IT-2_013.fbx" id="17_6cqtg"]
+[ext_resource type="PackedScene" uid="uid://difokrv41hijm" path="res://assets/balls/10521_Pool-Balls_v1_IT-2_014.fbx" id="18_rqbsi"]
+[ext_resource type="PackedScene" uid="uid://bp5wff6sd3k4x" path="res://assets/balls/10521_Pool-Balls_v1_IT-2_015.fbx" id="19_h07o5"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_y2dyn"]
+friction = 0.4
+bounce = 0.8
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_y2dyn"]
+size = Vector3(0.1, 0.1, 1.3307357)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3a6j4"]
+size = Vector3(0.152771, 0.48608398, 2.1031494)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_j1ejs"]
+friction = 0.4
+bounce = 0.8
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_5ja70"]
+friction = 0.4
+bounce = 0.8
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_j1ejs"]
+size = Vector3(0.37670898, 0.4802246, 1.4792185)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5ja70"]
+size = Vector3(0.11206055, 0.48840332, 4.2268906)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_3a6j4"]
+friction = 0.05
+bounce = 0.1
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_slil5"]
+size = Vector3(3.6301131, 0.1, 1.5379188)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ste63"]
+size = Vector3(4.3707275, 0.32244873, 2.4169617)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_i24py"]
+friction = 0.2
+bounce = 0.6
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_q2jhb"]
+
+[node name="Mesa" type="Node3D"]
+
+[node name="pared" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5348476, 0, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="pared"]
+physics_material_override = SubResource("PhysicsMaterial_y2dyn")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="pared/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5176967, 0.09638524, -0.007027626)
+shape = SubResource("BoxShape3D_y2dyn")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="pared/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7467424, -0.0904541, -0.0079956055)
+shape = SubResource("BoxShape3D_3a6j4")
+
+[node name="pared2" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0688632, 0, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="pared2"]
+physics_material_override = SubResource("PhysicsMaterial_j1ejs")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="pared2/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3237162, 0.09638524, 0.0020377636)
+shape = SubResource("BoxShape3D_y2dyn")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="pared2/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1007376, -0.0904541, -0.0079956055)
+shape = SubResource("BoxShape3D_3a6j4")
+
+[node name="pared3" type="Node3D" parent="."]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.043966293, 0, 2.469676)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="pared3"]
+physics_material_override = SubResource("PhysicsMaterial_5ja70")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="pared3/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4965758, -0.093434095, -0.7369791)
+shape = SubResource("BoxShape3D_j1ejs")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="pared3/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4965758, -0.093434095, 1.1355553)
+shape = SubResource("BoxShape3D_j1ejs")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="pared3/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3741077, -0.09222412, 0.21394695)
+shape = SubResource("BoxShape3D_5ja70")
+
+[node name="pared4" type="Node3D" parent="."]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.043966293, 0, 0.5204685)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="pared4"]
+physics_material_override = SubResource("PhysicsMaterial_5ja70")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="pared4/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4965758, -0.093434095, -0.7275168)
+shape = SubResource("BoxShape3D_j1ejs")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="pared4/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4965758, -0.093434095, 1.1344414)
+shape = SubResource("BoxShape3D_j1ejs")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="pared4/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6328474, -0.09222412, 0.1886484)
+shape = SubResource("BoxShape3D_5ja70")
+
+[node name="StaticBodyMesa" type="StaticBody3D" parent="."]
+collision_layer = 32769
+collision_mask = 65540
+physics_material_override = SubResource("PhysicsMaterial_3a6j4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBodyMesa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13953412, 0, -0.0067784786)
+shape = SubResource("BoxShape3D_slil5")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="StaticBodyMesa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15057373, -0.33877563, 0.009170532)
+shape = SubResource("BoxShape3D_ste63")
+
+[node name="XRToolsPickable" parent="." instance=ExtResource("1_skgun")]
+transform = Transform3D(0.0018674879, -0.9999983, 0, 0.9999983, 0.0018674879, 0, 0, 0, 1, 0, 0.17453039, -0.6742437)
+
+[node name="bolas" type="Node3D" parent="."]
+
+[node name="bola_blanca" type="RigidBody3D" parent="bolas" groups=["ball", "bola_blanca"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.93218124, 0.20100892, 0)
+collision_layer = 4
+collision_mask = 98309
+mass = 0.17
+physics_material_override = SubResource("PhysicsMaterial_i24py")
+continuous_cd = true
+linear_damp = 0.1
+angular_damp = 0.5
+script = ExtResource("2_atp8o")
+is_cue_ball = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="bolas/bola_blanca"]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
+shape = SubResource("SphereShape3D_q2jhb")
+
+[node name="10521_Pool-Balls_v1_IT-white" parent="bolas/bola_blanca" instance=ExtResource("3_5ja70")]
+
+[node name="RigidBody3D" parent="bolas" groups=["ball"] instance=ExtResource("1_wv2wp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23817992, 0.2994628)
+ball_number = 1
+
+[node name="10521_Pool-Balls_v1_IT-2_001" parent="bolas/RigidBody3D" instance=ExtResource("5_3a6j4")]
+
+[node name="RigidBody3D2" parent="bolas" groups=["ball"] instance=ExtResource("1_wv2wp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23817992, -0.4130199)
+ball_number = 2
+
+[node name="10521_Pool-Balls_v1_IT-2_002" parent="bolas/RigidBody3D2" instance=ExtResource("6_nxtie")]
+
+[node name="RigidBody3D3" parent="bolas" groups=["ball"] instance=ExtResource("1_wv2wp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.47312355, 0.23817992, 0)
+ball_number = 3
+
+[node name="10521_Pool-Balls_v1_IT-2_003" parent="bolas/RigidBody3D3" instance=ExtResource("7_ln3bb")]
+
+[node name="RigidBody3D4" parent="bolas" groups=["ball"] instance=ExtResource("1_wv2wp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23817992, -0.03687823)
+ball_number = 4
+
+[node name="10521_Pool-Balls_v1_IT-2_004" parent="bolas/RigidBody3D4" instance=ExtResource("8_y6qy2")]
+
+[node name="RigidBody3D5" parent="bolas" groups=["ball"] instance=ExtResource("1_wv2wp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.57239056, 0.23817992, 0)
+ball_number = 5
+
+[node name="10521_Pool-Balls_v1_IT-2_005" parent="bolas/RigidBody3D5" instance=ExtResource("9_jtmyo")]
+
+[node name="RigidBody3D6" parent="bolas" groups=["ball"] instance=ExtResource("1_wv2wp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.57239056, 0.23817992, -0.36730945)
+ball_number = 6
+
+[node name="10521_Pool-Balls_v1_IT-2_006" parent="bolas/RigidBody3D6" instance=ExtResource("10_ln3bb")]
+
+[node name="RigidBody3D7" parent="bolas" groups=["ball"] instance=ExtResource("1_wv2wp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.88156235, 0.23817992, -0.36730945)
+ball_number = 7
+
+[node name="10521_Pool-Balls_v1_IT-2_007" parent="bolas/RigidBody3D7" instance=ExtResource("11_y6qy2")]
+
+[node name="RigidBody3D8" parent="bolas" groups=["ball"] instance=ExtResource("1_wv2wp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4648687, 0.23817992, 0.23293388)
+ball_number = 8
+
+[node name="10521_Pool-Balls_v1_IT-2_008" parent="bolas/RigidBody3D8" instance=ExtResource("12_jtmyo")]
+
+[node name="RigidBody3D9" parent="bolas" groups=["ball"] instance=ExtResource("1_wv2wp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6569766, 0.23817992, 0.23293388)
+ball_number = 8
+
+[node name="10521_Pool-Balls_v1_IT-2_009" parent="bolas/RigidBody3D9" instance=ExtResource("13_sqhg0")]
+
+[node name="RigidBody3D10" parent="bolas" groups=["ball"] instance=ExtResource("1_wv2wp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.88156235, 0.23817992, -0.047818065)
+ball_number = 8
+
+[node name="10521_Pool-Balls_v1_IT-2_010" parent="bolas/RigidBody3D10" instance=ExtResource("14_4svt8")]
+
+[node name="RigidBody3D11" parent="bolas" groups=["ball"] instance=ExtResource("1_wv2wp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.88156235, 0.23817992, 0.55044115)
+ball_number = 8
+
+[node name="10521_Pool-Balls_v1_IT-2_011" parent="bolas/RigidBody3D11" instance=ExtResource("15_vl0mg")]
+
+[node name="RigidBody3D12" parent="bolas" groups=["ball"] instance=ExtResource("1_wv2wp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5346428, 0.23817992, -0.099137664)
+ball_number = 8
+
+[node name="10521_Pool-Balls_v1_IT-2_012" parent="bolas/RigidBody3D12" instance=ExtResource("16_4lahq")]
+
+[node name="RigidBody3D13" parent="bolas" groups=["ball"] instance=ExtResource("1_wv2wp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55888784, 0.23817992, -0.26134133)
+ball_number = 8
+
+[node name="10521_Pool-Balls_v1_IT-2_013" parent="bolas/RigidBody3D13" instance=ExtResource("17_6cqtg")]
+
+[node name="RigidBody3D14" parent="bolas" groups=["ball"] instance=ExtResource("1_wv2wp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2990588, 0.23817992, 0.34591687)
+ball_number = 8
+
+[node name="10521_Pool-Balls_v1_IT-2_014" parent="bolas/RigidBody3D14" instance=ExtResource("18_rqbsi")]
+
+[node name="RigidBody3D15" parent="bolas" groups=["ball"] instance=ExtResource("1_wv2wp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4478632, 0.23817992, -0.6218567)
+ball_number = 8
+
+[node name="10521_Pool-Balls_v1_IT-2_015" parent="bolas/RigidBody3D15" instance=ExtResource("19_h07o5")]
+
+[node name="agujeros" type="Node3D" parent="."]
+
+[node name="AgujeroArea3D" parent="agujeros" instance=ExtResource("3_36i7k")]
+transform = Transform3D(1.52, 0, 0, 0, 1.52, 0, 0, 0, 1.52, 0.16454592, -0.07242486, -0.9072627)
+
+[node name="AgujeroArea3D2" parent="agujeros" instance=ExtResource("3_36i7k")]
+transform = Transform3D(1.52, 0, 0, 0, 1.52, 0, 0, 0, 1.52, 2.0292509, -0.07242486, -0.86940235)
+
+[node name="AgujeroArea3D3" parent="agujeros" instance=ExtResource("3_36i7k")]
+transform = Transform3D(1.52, 0, 0, 0, 1.52, 0, 0, 0, 1.52, -1.7218324, -0.07242486, -0.90236616)
+
+[node name="AgujeroArea3D4" parent="agujeros" instance=ExtResource("3_36i7k")]
+transform = Transform3D(1.52, 0, 0, 0, 1.52, 0, 0, 0, 1.52, -1.698791, -0.07242486, 0.8269211)
+
+[node name="AgujeroArea3D5" parent="agujeros" instance=ExtResource("3_36i7k")]
+transform = Transform3D(1.52, 0, 0, 0, 1.52, 0, 0, 0, 1.52, 0.13980174, -0.07242486, 0.93426603)
+
+[node name="AgujeroArea3D6" parent="agujeros" instance=ExtResource("3_36i7k")]
+transform = Transform3D(1.52, 0, 0, 0, 1.52, 0, 0, 0, 1.52, 2.0179453, -0.07242486, 0.8448229)
+
+[node name="pool_table" parent="." instance=ExtResource("5_y2dyn")]
+transform = Transform3D(0.04, 0, 0, 0, 0.04, 0, 0, 0, 0.04, -1.0572419, -1.0574274, -1.4007337)

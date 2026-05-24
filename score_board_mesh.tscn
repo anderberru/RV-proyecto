@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://dkaybvmschwkk"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_miobi"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_miobi"]
+
+[node name="MeshInstance3D" type="MeshInstance3D"]
+mesh = SubResource("PlaneMesh_miobi")
+surface_material_override/0 = SubResource("StandardMaterial3D_miobi")

@@ -1,0 +1,15 @@
+SubViewportContainer
+MeshInstance3D
+Label
+VBoxContainer
+HBoxContainer
+HSeparator
+Control
+SubViewport
+CollisionShape3D
+StaticBody3D
+Node3D
+Area3D
+Node
+RigidBody3D
+XRToolsGrabPointHand

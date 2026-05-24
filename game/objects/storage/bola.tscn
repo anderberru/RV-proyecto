@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://c3v8lwlrjh3i2"]
+
+[ext_resource type="Script" uid="uid://bwghowmpug1ud" path="res://game/objects/storage/bola.gd" id="1_q2jhb"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_i24py"]
+friction = 0.2
+bounce = 0.6
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_q2jhb"]
+
+[node name="RigidBodyBola" type="RigidBody3D"]
+collision_layer = 4
+collision_mask = 98309
+mass = 0.17
+physics_material_override = SubResource("PhysicsMaterial_i24py")
+continuous_cd = true
+linear_damp = 0.1
+angular_damp = 0.5
+script = ExtResource("1_q2jhb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
+shape = SubResource("SphereShape3D_q2jhb")

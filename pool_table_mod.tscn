@@ -1,0 +1,50 @@
+[gd_scene load_steps=11 format=3 uid="uid://cyqihsow7fa77"]
+
+[ext_resource type="PackedScene" uid="uid://cp0m2rgrl3mwb" path="res://assets/pool_table.blend" id="1_j5fef"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_j5fef"]
+load_path = "res://.godot/imported/MAHOGANY.JPG-d8fc5c02fc089ca79f4e8b51815d0b54.s3tc.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_24q82"]
+load_path = "res://.godot/imported/MAHOGANY.JPG-d8fc5c02fc089ca79f4e8b51815d0b54.s3tc.ctex"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_24q82"]
+albedo_texture = SubResource("CompressedTexture2D_j5fef")
+roughness_texture = SubResource("CompressedTexture2D_24q82")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_j5fef"]
+frequency = 0.172
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_24q82"]
+noise = SubResource("FastNoiseLite_j5fef")
+
+[sub_resource type="Gradient" id="Gradient_j5fef"]
+offsets = PackedFloat32Array(0, 0.006976744, 0.86744183, 0.96511626, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.016357522, 0.016357522, 0.016357522, 1, 0.95055515, 0.95055515, 0.95055515, 1, 0.96976745, 0.96976745, 0.96976745, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_24q82"]
+noise_type = 0
+seed = 3
+frequency = 0.3632
+fractal_octaves = 10
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ng7ub"]
+noise = SubResource("FastNoiseLite_24q82")
+color_ramp = SubResource("Gradient_j5fef")
+seamless = true
+normalize = false
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j5fef"]
+albedo_color = Color(0.039215688, 0.49019608, 0.12156863, 1)
+normal_enabled = true
+normal_scale = 0.2
+normal_texture = SubResource("NoiseTexture2D_ng7ub")
+heightmap_enabled = true
+heightmap_texture = SubResource("NoiseTexture2D_24q82")
+
+[node name="pool_table" instance=ExtResource("1_j5fef")]
+
+[node name="Box002" parent="." index="0"]
+transform = Transform3D(-4.371139e-08, -1, 4.371139e-08, 0, -4.371139e-08, -1, 1, -4.371139e-08, 1.9106855e-15, 30.64362, 23.045303, 37.50836)
+surface_material_override/1 = SubResource("StandardMaterial3D_24q82")
+surface_material_override/2 = SubResource("StandardMaterial3D_j5fef")

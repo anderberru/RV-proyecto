@@ -1,0 +1,71 @@
+[gd_scene load_steps=6 format=3 uid="uid://bmbsi5tejnx83"]
+
+[ext_resource type="Script" uid="uid://raya8cjlqubu" path="res://game/objects/storage/palo.gd" id="1_fea82"]
+[ext_resource type="Script" uid="uid://dx3swqg2owe4p" path="res://addons/godot-xr-tools/objects/grab_points/grab_point_hand.gd" id="2_68wtp"]
+[ext_resource type="PackedScene" uid="uid://s7p758lgwhly" path="res://assets/balls/CueStick.fbx" id="3_fea82"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_68wtp"]
+radius = 0.02
+height = 1.74
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_68wtp"]
+radius = 0.02
+
+[node name="XRToolsPickable" type="RigidBody3D"]
+collision_layer = 4
+collision_mask = 98309
+freeze_mode = 1
+continuous_cd = true
+script = ExtResource("1_fea82")
+second_hand_grab = 2
+metadata/_custom_type_script = "uid://bfrlpbsqg5lqr"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.014526367, 0)
+shape = SubResource("CapsuleShape3D_68wtp")
+
+[node name="XRToolsGrabPointHand1L" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.020081684, -0.3136664, -0.09443681)
+script = ExtResource("2_68wtp")
+mode = 1
+drive_position = 0.0
+drive_angle = 0.0
+metadata/_custom_type_script = "uid://dx3swqg2owe4p"
+
+[node name="XRToolsGrabPointHand1R" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.015206113, -0.3136664, -0.09443681)
+script = ExtResource("2_68wtp")
+hand = 1
+mode = 1
+drive_position = 0.0
+drive_angle = 0.0
+metadata/_custom_type_script = "uid://dx3swqg2owe4p"
+
+[node name="XRToolsGrabPointHand2R" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.01755999, 0.2880298, -0.07043047)
+script = ExtResource("2_68wtp")
+hand = 1
+mode = 2
+editor_preview_mode = 1
+drive_position = 0.0
+drive_angle = 0.0
+metadata/_custom_type_script = "uid://dx3swqg2owe4p"
+
+[node name="XRToolsGrabPointHand2L" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01688914, 0.2880298, -0.07043047)
+script = ExtResource("2_68wtp")
+mode = 2
+editor_preview_mode = 1
+drive_position = 0.0
+drive_angle = 0.0
+metadata/_custom_type_script = "uid://dx3swqg2owe4p"
+
+[node name="TipArea" type="Area3D" parent="."]
+collision_mask = 5
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TipArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8441217, -0.0013996214)
+shape = SubResource("SphereShape3D_68wtp")
+
+[node name="CueStick" parent="." instance=ExtResource("3_fea82")]
+transform = Transform3D(0.9841823, -0.68657506, -1.9303336e-08, 0.45043382, 0.6456817, -0.9056515, 0.5181648, 0.74277174, 0.78727096, 0, -0.00974597, 0)

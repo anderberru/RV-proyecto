@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://dbduv7d6eorhl"]
+
+[ext_resource type="Script" uid="uid://c12rig6gjh5u3" path="res://game/objects/storage/agujero.gd" id="1_1b3mn"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_hnsrf"]
+radius = 0.1
+
+[node name="AgujeroArea3D" type="Area3D" groups=["agujero"]]
+collision_mask = 4
+script = ExtResource("1_1b3mn")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_hnsrf")

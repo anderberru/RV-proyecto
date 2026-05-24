@@ -1,0 +1,66 @@
+[gd_scene load_steps=4 format=3 uid="uid://be8xdr2icca40"]
+
+[ext_resource type="PackedScene" uid="uid://dkaybvmschwkk" path="res://score_board_mesh.tscn" id="1_1fa1o"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_1fa1o"]
+viewport_path = NodePath("SubViewportContainer/SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1fa1o"]
+resource_local_to_scene = true
+shading_mode = 0
+albedo_texture = SubResource("ViewportTexture_1fa1o")
+
+[node name="scoreboard3D" type="Node3D"]
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="."]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer"]
+
+[node name="Control" type="Control" parent="SubViewportContainer/SubViewport"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SubViewportContainer/SubViewport/Control"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="turn" type="Label" parent="SubViewportContainer/SubViewport/Control/VBoxContainer"]
+layout_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="SubViewportContainer/SubViewport/Control/VBoxContainer"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="SubViewportContainer/SubViewport/Control/VBoxContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SubViewportContainer/SubViewport/Control/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="Player" type="Label" parent="SubViewportContainer/SubViewport/Control/VBoxContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="BallType" type="Label" parent="SubViewportContainer/SubViewport/Control/VBoxContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="score" type="Label" parent="SubViewportContainer/SubViewport/Control/VBoxContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="VBoxContainerBot" type="VBoxContainer" parent="SubViewportContainer/SubViewport/Control/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="Player" type="Label" parent="SubViewportContainer/SubViewport/Control/VBoxContainer/HBoxContainer/VBoxContainerBot"]
+layout_mode = 2
+
+[node name="BallType" type="Label" parent="SubViewportContainer/SubViewport/Control/VBoxContainer/HBoxContainer/VBoxContainerBot"]
+layout_mode = 2
+
+[node name="score" type="Label" parent="SubViewportContainer/SubViewport/Control/VBoxContainer/HBoxContainer/VBoxContainerBot"]
+layout_mode = 2
+
+[node name="MeshInstance3D" parent="." instance=ExtResource("1_1fa1o")]
+surface_material_override/0 = SubResource("StandardMaterial3D_1fa1o")
