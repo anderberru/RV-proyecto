@@ -1,4 +1,4 @@
-[gd_scene load_steps=47 format=3 uid="uid://bsb7i42nbkdp2"]
+[gd_scene load_steps=51 format=3 uid="uid://bsb7i42nbkdp2"]
 
 [ext_resource type="PackedScene" uid="uid://cvn48xcmsmkrb" path="res://game/zones/zone_base.tscn" id="1_4sjqh"]
 [ext_resource type="Environment" uid="uid://er867l7dl10j" path="res://default_env.tres" id="2_42k30"]
@@ -10,7 +10,9 @@
 [ext_resource type="Script" uid="uid://d0bvs2b3oa3q7" path="res://components/helpers/scatter.gd" id="6_sr5e8"]
 [ext_resource type="PackedScene" uid="uid://vm423o6hdlya" path="res://components/helpers/zone_switch_area.tscn" id="7_jpwgk"]
 [ext_resource type="PackedScene" uid="uid://ltse545786pj" path="res://game/objects/storage/mesa.tscn" id="11_2m2tq"]
+[ext_resource type="Script" uid="uid://bwd2j4nq17j8" path="res://game/zones/house_interior/scoreboard_3d.gd" id="12_4agua"]
 [ext_resource type="PackedScene" uid="uid://87ayr1op44nh" path="res://game/items/backpack/backpack.tscn" id="12_4n3xy"]
+[ext_resource type="PackedScene" uid="uid://dkaybvmschwkk" path="res://score_board_mesh.tscn" id="12_vu5sp"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_2m2tq"]
 animation = &"Grip"
@@ -164,6 +166,14 @@ radius = 1.0
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_rpfc0"]
 size = Vector3(1, 3, 0.2)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_4agua"]
+viewport_path = NodePath("scoreboard3D/SubViewportContainer/SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ge313"]
+resource_local_to_scene = true
+shading_mode = 0
+albedo_texture = SubResource("ViewportTexture_4agua")
 
 [node name="HouseInteriorZone" instance=ExtResource("1_4sjqh")]
 zone_info = ExtResource("3_x42ux")
@@ -512,6 +522,66 @@ transform = Transform3D(1, 0, 0, 0, -0.209823, -0.977739, 0, 0.977739, -0.209823
 
 [node name="Mesa" parent="." index="8" instance=ExtResource("11_2m2tq")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 1.0959913, -0.35730398)
+
+[node name="scoreboard3D" type="Node3D" parent="." index="9"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 3.4224725)
+script = ExtResource("12_4agua")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="scoreboard3D" index="0"]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="SubViewport" type="SubViewport" parent="scoreboard3D/SubViewportContainer" index="0"]
+handle_input_locally = false
+render_target_update_mode = 4
+
+[node name="Control" type="Control" parent="scoreboard3D/SubViewportContainer/SubViewport" index="0"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="scoreboard3D/SubViewportContainer/SubViewport/Control" index="0"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="turn" type="Label" parent="scoreboard3D/SubViewportContainer/SubViewport/Control/VBoxContainer" index="0"]
+layout_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="scoreboard3D/SubViewportContainer/SubViewport/Control/VBoxContainer" index="1"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="scoreboard3D/SubViewportContainer/SubViewport/Control/VBoxContainer" index="2"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="scoreboard3D/SubViewportContainer/SubViewport/Control/VBoxContainer/HBoxContainer" index="0"]
+layout_mode = 2
+
+[node name="Player" type="Label" parent="scoreboard3D/SubViewportContainer/SubViewport/Control/VBoxContainer/HBoxContainer/VBoxContainer" index="0"]
+layout_mode = 2
+
+[node name="BallType" type="Label" parent="scoreboard3D/SubViewportContainer/SubViewport/Control/VBoxContainer/HBoxContainer/VBoxContainer" index="1"]
+layout_mode = 2
+
+[node name="score" type="Label" parent="scoreboard3D/SubViewportContainer/SubViewport/Control/VBoxContainer/HBoxContainer/VBoxContainer" index="2"]
+layout_mode = 2
+
+[node name="VBoxContainerBot" type="VBoxContainer" parent="scoreboard3D/SubViewportContainer/SubViewport/Control/VBoxContainer/HBoxContainer" index="1"]
+layout_mode = 2
+
+[node name="Player" type="Label" parent="scoreboard3D/SubViewportContainer/SubViewport/Control/VBoxContainer/HBoxContainer/VBoxContainerBot" index="0"]
+layout_mode = 2
+
+[node name="BallType" type="Label" parent="scoreboard3D/SubViewportContainer/SubViewport/Control/VBoxContainer/HBoxContainer/VBoxContainerBot" index="1"]
+layout_mode = 2
+
+[node name="score" type="Label" parent="scoreboard3D/SubViewportContainer/SubViewport/Control/VBoxContainer/HBoxContainer/VBoxContainerBot" index="2"]
+layout_mode = 2
+
+[node name="MeshInstance3D" parent="scoreboard3D" index="1" instance=ExtResource("12_vu5sp")]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, -4.481945, 0.73800755, -3.4506068)
+surface_material_override/0 = SubResource("StandardMaterial3D_ge313")
 
 [editable path="XROrigin3D/LeftHand/CollisionHandLeft/LeftHand"]
 [editable path="XROrigin3D/LeftHand/CollisionHandLeft/LeftHand/Hand_Nails_low_L"]
