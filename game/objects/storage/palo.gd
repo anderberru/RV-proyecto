@@ -16,7 +16,7 @@ func _ready():
 func _on_tip_hit(body):
 	if body.is_in_group("bola_blanca"):
 		var tip_velocity = (global_position - _prev_global_position) / get_physics_process_delta_time()
-		if tip_velocity.length() > 0.5:
+		if tip_velocity.length() > 0.01:
 			GameManager.on_cue_strike()
 
 func _physics_process(_delta):

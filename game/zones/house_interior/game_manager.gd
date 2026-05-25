@@ -12,6 +12,7 @@ var bot_type: BallType = BallType.NONE
 var balls_pocketed_this_turn: Array = []
 var cue_ball_pocketed: bool = false
 var balls_moving: bool = false
+var cue_ball_start_pos: Vector3
 
 signal ball_type_assigned
 signal score_changed
@@ -20,6 +21,9 @@ var player_score: int = 0
 var bot_score: int = 0
 
 func _ready():
+	for ball in get_tree().get_nodes_in_group("ball"):
+		if ball.is_cue_ball:
+			cue_ball_start_pos = ball.global_position
 	print("GameManager ready")
 		
 var _pockets_connected := false
@@ -61,14 +65,8 @@ func on_ball_pocketed(ball: Node) -> void:
 	if ball.is_cue_ball:
 		cue_ball_pocketed = true
 	else:
-		# Update score
-		if current_turn == Turn.PLAYER:
-			player_score += 1
-		else:
-			bot_score += 1
-		score_changed.emit()
-	ball.hide()
-	ball.freeze = true
+		ball.hide()
+		ball.freeze = true
 
 func on_cue_strike() -> void:
 	_ensure_pockets_connected()
@@ -80,13 +78,14 @@ func on_cue_strike() -> void:
 func _end_turn() -> void:
 	print("turn ended, pocketed: ", balls_pocketed_this_turn.size(), " cue_ball_pocketed: ", cue_ball_pocketed)
 	if cue_ball_pocketed:
+		print("Esa no era...")
 		_handle_foul()
 		return
-	# Check win condition
+
 	if _check_win():
 		return
 
-	# Determine ball type if not yet assigned
+	# Assign types FIRST
 	if player_type == BallType.NONE and balls_pocketed_this_turn.size() > 0:
 		var first = balls_pocketed_this_turn[0]
 		if first.ball_number != 8:
@@ -96,35 +95,49 @@ func _end_turn() -> void:
 			else:
 				bot_type = BallType.SOLIDS if first.ball_number < 8 else BallType.STRIPES
 				player_type = BallType.STRIPES if bot_type == BallType.SOLIDS else BallType.SOLIDS
-	
-		player_type = BallType.SOLIDS if first.ball_number < 8 else BallType.STRIPES
-		bot_type = BallType.STRIPES if player_type == BallType.SOLIDS else BallType.SOLIDS
-		ball_type_assigned.emit()
+			ball_type_assigned.emit()
 
-	# Check if any correct balls were pocketed — if so, same player shoots again
+	# Update score for correctly pocketed balls
 	var correct_ball_pocketed = false
 	for ball in balls_pocketed_this_turn:
-		if ball.ball_number == 8:
+		if ball.is_cue_ball or ball.ball_number == 8:
 			continue
 		if current_turn == Turn.PLAYER and player_type != BallType.NONE:
 			if (player_type == BallType.SOLIDS and ball.ball_number < 8) or \
 			   (player_type == BallType.STRIPES and ball.ball_number > 8):
 				correct_ball_pocketed = true
+				player_score += 1
+				score_changed.emit()
 		elif current_turn == Turn.BOT and bot_type != BallType.NONE:
 			if (bot_type == BallType.SOLIDS and ball.ball_number < 8) or \
 			   (bot_type == BallType.STRIPES and ball.ball_number > 8):
 				correct_ball_pocketed = true
+				bot_score += 1
+				score_changed.emit()
+
+	print("correct_ball_pocketed: ", correct_ball_pocketed, " current_turn: ", current_turn)
 
 	if not correct_ball_pocketed:
 		_switch_turn()
 	else:
 		if current_turn == Turn.BOT:
 			_bot_take_shot()
-
+		# if PLAYER — just wait for next shot
+		
 func _handle_foul() -> void:
+	for ball in get_tree().get_nodes_in_group("ball"):
+		if ball.is_cue_ball:
+			print("Bola blanca tp")
+			# Detener por completo el movimiento de la bola
+			ball.linear_velocity = Vector3.ZERO
+			ball.angular_velocity = Vector3.ZERO
+
+			# Mover la bola a la nueva posición global
+			ball.global_position = cue_ball_start_pos
+	
 	# Cue ball in hand for opponent
 	_switch_turn()
-	# TODO: re-place cue ball
+	
 
 func _check_win() -> bool:
 	for ball in balls_pocketed_this_turn:

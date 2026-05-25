@@ -1,11 +1,13 @@
 72322a848ab928aa5c89f0cb78209805
-::res://::1779619473
-default_env.tres::Environment::317910515941949835::1779619473::0::1::::<><><>0<>0<><>::
+::res://::1779727604
+default_env.tres::Environment::317910515941949835::1779636970::0::1::::<><><>0<>0<><>::
 export_presets.cfg::TextFile::-1::1778266533::0::1::::<><><>0<>0<><>::
 icon.png::CompressedTexture2D::1703813226326064325::1778266533::1778266563::1::::<><><>0<>0<>0aa493fd1ad8a32c8d04fff31eac73af<>res://.godot/imported/icon.png-487276ed1e3a0c39cad0279d744ee560.ctex::
 openxr_action_map.tres::OpenXRActionMap::8474206278216627192::1779614622::0::1::::<><><>0<>0<><>::
 pool_table_mod.tscn::PackedScene::6490902863353505864::1779022266::0::1::::<><><>0<>0<><>::uid://cp0m2rgrl3mwb::::res://assets/pool_table.blend
 README.md::TextFile::-1::1778266533::0::1::::<><><>0<>0<><>::
+scoreboard_3d.tscn::PackedScene::2736703307317453923::1779620915::0::1::::<><><>0<>0<><>::uid://dkaybvmschwkk::::res://score_board_mesh.tscn
+score_board_mesh.tscn::PackedScene::7862610603428744270::1779620698::0::1::::<><><>0<>0<><>::
 VERSIONS.md::TextFile::-1::1778266533::0::1::::<><><>0<>0<><>::
 ::res://addons/::1778266533
 ::res://addons/godot-xr-tools/::1778266533
@@ -19,19 +21,19 @@ xr_tools.gd::GDScript::28170097386461128::1778266533::0::1::::XRTools<>Node<><>0
 Hold trigger to continue.png::CompressedTexture2D::988247200746379666::1778266533::1778266563::1::::<><><>0<>0<>c7696aecb0b3fe42506b14ad422fbb92<>res://.godot/imported/Hold trigger to continue.png-ce0a3a4de13c262f7015326bad2cb09d.s3tc.ctex<*>res://.godot/imported/Hold trigger to continue.png-ce0a3a4de13c262f7015326bad2cb09d.etc2.ctex::
 progress_bar.png::CompressedTexture2D::5548169093557756382::1778266533::1778266563::1::::<><><>0<>0<>51dcc7c41d183aa9fdc660bf174febbf<>res://.godot/imported/progress_bar.png-2ef3cbffca173889900be004fdeb1700.s3tc.ctex<*>res://.godot/imported/progress_bar.png-2ef3cbffca173889900be004fdeb1700.etc2.ctex::
 ::res://addons/godot-xr-tools/audio/::1778266533
-area_audio.gd::GDScript::3262771962809664536::1778266533::0::1::::XRToolsAreaAudio<>AudioStreamPlayer3D<><>0<>1<><>::
+area_audio.gd::GDScript::3262771962809664536::1778266533::0::1::::XRToolsAreaAudio<>AudioStreamPlayer3D<>res://addons/godot-xr-tools/editor/icons/audio.svg<>0<>1<><>::
 area_audio.tscn::PackedScene::8596324765786865176::1778266533::0::1::::<><><>0<>0<><>::uid://bmqrm3opvrbgq::::res://addons/godot-xr-tools/audio/area_audio.gd
-area_audio_type.gd::GDScript::2860467877351945095::1778266533::0::1::::XRToolsAreaAudioType<>Resource<><>0<>1<><>::
-pickable_audio.gd::GDScript::5608958158841275196::1778266533::0::1::::XRToolsPickableAudio<>AudioStreamPlayer3D<><>0<>1<><>::
+area_audio_type.gd::GDScript::2860467877351945095::1778266533::0::1::::XRToolsAreaAudioType<>Resource<>res://addons/godot-xr-tools/editor/icons/audio.svg<>0<>1<><>::
+pickable_audio.gd::GDScript::5608958158841275196::1778266533::0::1::::XRToolsPickableAudio<>AudioStreamPlayer3D<>res://addons/godot-xr-tools/editor/icons/audio.svg<>0<>1<><>::
 pickable_audio.tscn::PackedScene::2969224401171678767::1778266533::0::1::::<><><>0<>0<><>::uid://cl6ayr6145cwi::::res://addons/godot-xr-tools/audio/pickable_audio.gd
-pickable_audio_type.gd::GDScript::7307006131732061180::1778266533::0::1::::XRToolsPickableAudioType<>Resource<><>0<>1<><>::
-surface_audio.gd::GDScript::848161668469854300::1778266533::0::1::::XRToolsSurfaceAudio<>Node<><>0<>1<><>::
+pickable_audio_type.gd::GDScript::7307006131732061180::1778266533::0::1::::XRToolsPickableAudioType<>Resource<>res://addons/godot-xr-tools/editor/icons/audio.svg<>0<>1<><>::
+surface_audio.gd::GDScript::848161668469854300::1778266533::0::1::::XRToolsSurfaceAudio<>Node<>res://addons/godot-xr-tools/editor/icons/foot.svg<>0<>1<><>::
 surface_audio.tscn::PackedScene::7108828688830029100::1778266533::0::1::::<><><>0<>0<><>::uid://mc4dmfy38nqa::::res://addons/godot-xr-tools/audio/surface_audio.gd
-surface_audio_type.gd::GDScript::3672295156623960603::1778266533::0::1::::XRToolsSurfaceAudioType<>Resource<><>0<>1<><>::
+surface_audio_type.gd::GDScript::3672295156623960603::1778266533::0::1::::XRToolsSurfaceAudioType<>Resource<>res://addons/godot-xr-tools/editor/icons/body.svg<>0<>1<><>::
 ::res://addons/godot-xr-tools/desktop-support/::1778266533
-controller_hider.gd::GDScript::541382326702134741::1778266533::0::1::::XRToolsDesktopControllerHider<>Node<><>0<>1<><>::
+controller_hider.gd::GDScript::541382326702134741::1778266533::0::1::::XRToolsDesktopControllerHider<>Node<>res://addons/godot-xr-tools/editor/icons/function.svg<>0<>1<><>::
 controller_hider.tscn::PackedScene::5268284838160095702::1778266533::0::1::::<><><>0<>0<><>::uid://hyiqt6os3ud6::::res://addons/godot-xr-tools/desktop-support/controller_hider.gd
-function_desktop_pointer.gd::GDScript::8849111769377789060::1778266533::0::1::::XRToolsDesktopFunctionPointer<>Node3D<><>0<>1<><>::
+function_desktop_pointer.gd::GDScript::8849111769377789060::1778266533::0::1::::XRToolsDesktopFunctionPointer<>Node3D<>res://addons/godot-xr-tools/editor/icons/function.svg<>0<>1<><>::
 function_desktop_pointer.tscn::PackedScene::2092613172344079492::1778266533::0::1::::<><><>0<>0<><>::res://addons/godot-xr-tools/materials/pointer.tres<>uid://dycttwespa005::::res://addons/godot-xr-tools/desktop-support/function_desktop_pointer.gd
 mouse_capture.gd::GDScript::2300418479411044113::1778266533::0::1::::XRToolsDesktopMouseCapture<>XRToolsMovementProvider<><>0<>1<><>::
 mouse_capture.tscn::PackedScene::3125765290711942122::1778266533::0::1::::<><><>0<>0<><>::uid://71ls6bjad8tp::::res://addons/godot-xr-tools/desktop-support/mouse_capture.gd
@@ -73,15 +75,15 @@ pointer_event.gd::GDScript::3482783464249223502::1778266533::0::1::::XRToolsPoin
 fall_damage.gd::GDScript::9088601165985684973::1778266533::0::1::::XRToolsFallDamage<>XRToolsMovementProvider<><>0<>1<><>::
 fall_damage.tscn::PackedScene::9104166004391612345::1778266533::0::1::::<><><>0<>0<><>::uid://d2qt6y7dh31n2::::res://addons/godot-xr-tools/examples/fall_damage.gd
 ::res://addons/godot-xr-tools/functions/::1778266533
-function_gaze_pointer.gd::GDScript::416460926499191398::1778266533::0::1::::XRToolsFunctionGazePointer<>Node3D<><>0<>1<><>::
+function_gaze_pointer.gd::GDScript::416460926499191398::1778266533::0::1::::XRToolsFunctionGazePointer<>Node3D<>res://addons/godot-xr-tools/editor/icons/function.svg<>0<>1<><>::
 function_gaze_pointer.tscn::PackedScene::8196930058197807377::1778266533::0::1::::<><><>0<>0<><>::uid://f60byrk7xjak::::res://addons/godot-xr-tools/functions/function_gaze_pointer.gd<>res://addons/godot-xr-tools/materials/pointer.tres<>uid://dncfip67nl2sf::::res://addons/godot-xr-tools/misc/hold_button_gaze_pointer_visualshader.tres
-function_pickup.gd::GDScript::4280081087119427726::1778266533::0::1::::XRToolsFunctionPickup<>XRToolsHandPalmOffset<><>0<>1<><>::
+function_pickup.gd::GDScript::4280081087119427726::1778266533::0::1::::XRToolsFunctionPickup<>XRToolsHandPalmOffset<>res://addons/godot-xr-tools/editor/icons/function.svg<>0<>1<><>::
 function_pickup.tscn::PackedScene::4472572143693903999::1778266533::0::1::::<><><>0<>0<><>::uid://b18kkstg643yw::::res://addons/godot-xr-tools/functions/function_pickup.gd
-function_pointer.gd::GDScript::6273655747438180427::1778266533::0::1::::XRToolsFunctionPointer<>XRToolsHandAimOffset<><>0<>1<><>::
+function_pointer.gd::GDScript::6273655747438180427::1778266533::0::1::::XRToolsFunctionPointer<>XRToolsHandAimOffset<>res://addons/godot-xr-tools/editor/icons/function.svg<>0<>1<><>::
 function_pointer.tscn::PackedScene::173873506751862792::1778266533::0::1::::<><><>0<>0<><>::res://addons/godot-xr-tools/materials/pointer.tres<>uid://cvnagt08r6ul4::::res://addons/godot-xr-tools/functions/function_pointer.gd
-function_pose_detector.gd::GDScript::6208329793441572495::1778266533::0::1::::XRToolsFunctionPoseDetector<>XRToolsHandPalmOffset<><>0<>1<><>::
+function_pose_detector.gd::GDScript::6208329793441572495::1778266533::0::1::::XRToolsFunctionPoseDetector<>XRToolsHandPalmOffset<>res://addons/godot-xr-tools/editor/icons/hand.svg<>0<>1<><>::
 function_pose_detector.tscn::PackedScene::2778330525214856900::1778266533::0::1::::<><><>0<>0<><>::uid://cupmjxb4tpq3p::::res://addons/godot-xr-tools/functions/function_pose_detector.gd
-function_teleport.gd::GDScript::3158544076328020209::1778266533::0::1::::XRToolsFunctionTeleport<>XRToolsHandPalmOffset<><>0<>1<><>::
+function_teleport.gd::GDScript::3158544076328020209::1778266533::0::1::::XRToolsFunctionTeleport<>XRToolsHandPalmOffset<>res://addons/godot-xr-tools/editor/icons/function.svg<>0<>1<><>::
 function_teleport.tscn::PackedScene::368694840564629475::1778266533::0::1::::<><><>0<>0<><>::uid://blaa027erhjlp::::res://addons/godot-xr-tools/functions/function_teleport.gd<>uid://bk72wfw25ff0v::::res://addons/godot-xr-tools/materials/teleport.tres<>res://addons/godot-xr-tools/materials/target.tres<>res://addons/godot-xr-tools/materials/capsule.tres
 movement_climb.gd::GDScript::8517294808997164117::1778266533::0::1::::XRToolsMovementClimb<>XRToolsMovementProvider<><>0<>1<><>::
 movement_climb.tscn::PackedScene::4027142665330437717::1778266533::0::1::::<><><>0<>0<><>::uid://dtl3uo5dnibof::::res://addons/godot-xr-tools/functions/movement_climb.gd
@@ -103,7 +105,7 @@ movement_jump.gd::GDScript::8599925484994366471::1778266533::0::1::::XRToolsMove
 movement_jump.tscn::PackedScene::197141731318578452::1778266533::0::1::::<><><>0<>0<><>::uid://dur4rs2uhr6cp::::res://addons/godot-xr-tools/functions/movement_jump.gd
 movement_physical_jump.gd::GDScript::6559383548350738033::1778266533::0::1::::XRToolsMovementPhysicalJump<>XRToolsMovementProvider<><>0<>1<><>::
 movement_physical_jump.tscn::PackedScene::5515579819369972802::1778266533::0::1::::<><><>0<>0<><>::uid://c0podasns5j2h::::res://addons/godot-xr-tools/functions/movement_physical_jump.gd
-movement_provider.gd::GDScript::618460229619733609::1778266533::0::1::::XRToolsMovementProvider<>Node3D<><>0<>1<><>::
+movement_provider.gd::GDScript::618460229619733609::1778266533::0::1::::XRToolsMovementProvider<>Node3D<>res://addons/godot-xr-tools/editor/icons/movement_provider.svg<>0<>1<><>::
 movement_sprint.gd::GDScript::5671619369095520400::1778266533::0::1::::XRToolsMovementSprint<>XRToolsMovementProvider<><>0<>1<><>::
 movement_sprint.tscn::PackedScene::8391399364766100983::1778266533::0::1::::<><><>0<>0<><>::uid://cm2m0igkq32wy::::res://addons/godot-xr-tools/functions/movement_sprint.gd
 movement_turn.gd::GDScript::744601462687859328::1778266533::0::1::::XRToolsMovementTurn<>XRToolsMovementProvider<><>0<>1<><>::
@@ -117,7 +119,7 @@ movement_world_grab.tscn::PackedScene::7638594000557781219::1778266533::0::1::::
 ::res://addons/godot-xr-tools/hands/::1778266533
 About.md::TextFile::-1::1778266533::0::1::::<><><>0<>0<><>::
 collision_hand.gd::GDScript::7133235124204332209::1778266533::0::1::::XRToolsCollisionHand<>XRToolsForceBody<><>0<>1<><>::
-hand.gd::GDScript::5731892387475057824::1778266533::0::1::::XRToolsHand<>XRToolsHandPalmOffset<><>0<>1<><>::
+hand.gd::GDScript::5731892387475057824::1778266533::0::1::::XRToolsHand<>XRToolsHandPalmOffset<>res://addons/godot-xr-tools/editor/icons/hand.svg<>0<>1<><>::
 hand_aim_offset.gd::GDScript::2896438373035685327::1778266533::0::1::::XRToolsHandAimOffset<>Node3D<><>0<>1<><>::
 hand_palm_offset.gd::GDScript::8355352899590825120::1778266533::0::1::::XRToolsHandPalmOffset<>Node3D<><>0<>1<><>::
 hand_physics_bone.gd::GDScript::2768214110818679920::1778266533::0::1::::XRToolsHandPhysicsBone<>BoneAttachment3D<><>0<>1<><>::
@@ -232,7 +234,7 @@ Hand_Nails_low_R.gltf::PackedScene::8591136319482557373::1778266533::1778266564:
 Hand_Nails_R.gltf::PackedScene::6987700154474974956::1778266533::1778266565::1::::<><><>0<>0<>d1090613f62f5b658655acaced5344f5<>res://.godot/imported/Hand_Nails_R.gltf-35869d6a39400588d95465aa5e3b528d.scn::
 hand_r.gltf::PackedScene::8477548719460995782::1778266533::1778266565::1::::<><><>0<>0<>9970a6bc3ddaf01cef67fd0a5f23ee36<>res://.godot/imported/hand_r.gltf-dd429687cadefbc3e7a21ae26addfb30.scn::
 ::res://addons/godot-xr-tools/hands/poses/::1778406961
-hand_pose_settings.gd::GDScript::8662212863317274657::1778266533::0::1::::XRToolsHandPoseSettings<>Resource<><>0<>1<><>::
+hand_pose_settings.gd::GDScript::8662212863317274657::1778266533::0::1::::XRToolsHandPoseSettings<>Resource<>res://addons/godot-xr-tools/editor/icons/hand.svg<>0<>1<><>::
 pose_default_left.tres::Resource/XRToolsHandPoseSettings::7476277285475651716::1778406961::0::1::::<><>res://addons/godot-xr-tools/editor/icons/hand.svg<>0<>0<><>::uid://dvobm6vcfnqe8::::res://addons/godot-xr-tools/hands/poses/hand_pose_settings.gd<>uid://plad1r85f7ws::::res://addons/godot-xr-tools/hands/animations/left/Grip.res<>uid://brkptjihht3ae::::res://addons/godot-xr-tools/hands/animations/left/Ring.res
 pose_default_right.tres::Resource/XRToolsHandPoseSettings::8033074788464014759::1778266533::0::1::::<><>res://addons/godot-xr-tools/editor/icons/hand.svg<>0<>0<><>::uid://ccds2u22gbxn7::::res://addons/godot-xr-tools/hands/animations/right/Grip.res<>uid://dvobm6vcfnqe8::::res://addons/godot-xr-tools/hands/poses/hand_pose_settings.gd<>uid://s1vqcxyqcvea::::res://addons/godot-xr-tools/hands/animations/right/Grip 5.res
 pose_point_left.tres::Resource/XRToolsHandPoseSettings::5381296980464696332::1778266533::0::1::::<><>res://addons/godot-xr-tools/editor/icons/hand.svg<>0<>0<><>::uid://cevirj0eagdrq::::res://addons/godot-xr-tools/hands/animations/left/Sign 1.res<>uid://dvobm6vcfnqe8::::res://addons/godot-xr-tools/hands/poses/hand_pose_settings.gd
@@ -323,15 +325,15 @@ vr_common_shader_cache.gd::GDScript::5045519150730690150::1778266533::0::1::::<>
 vr_common_shader_cache.tscn::PackedScene::3741448249343413659::1778266533::0::1::::<><><>0<>0<><>::uid://cd5c70rxux4kg::::res://addons/godot-xr-tools/misc/vr_common_shader_cache.gd<>uid://bk72wfw25ff0v::::res://addons/godot-xr-tools/materials/teleport.tres<>res://addons/godot-xr-tools/materials/target.tres<>res://addons/godot-xr-tools/materials/capsule.tres<>res://addons/godot-xr-tools/materials/pointer.tres<>uid://dyuaw57o8y3i::::res://addons/godot-xr-tools/materials/highlight.tres
 xr_helpers.gd::GDScript::5861086339405966935::1778266533::0::1::::XRHelpers<>RefCounted<><>0<>1<><>::
 ::res://addons/godot-xr-tools/objects/::1778322227
-climbable.gd::GDScript::3513211506416998700::1778266533::0::1::::XRToolsClimbable<>Node3D<><>0<>1<><>::
+climbable.gd::GDScript::3513211506416998700::1778266533::0::1::::XRToolsClimbable<>Node3D<>res://addons/godot-xr-tools/editor/icons/hand.svg<>0<>1<><>::
 climbable.tscn::PackedScene::5454591478306452938::1778266533::0::1::::<><><>0<>0<><>::uid://bqb3cy0ekk685::::res://addons/godot-xr-tools/objects/climbable.gd
-hand_pose_area.gd::GDScript::5779289620165391260::1778266533::0::1::::XRToolsHandPoseArea<>Area3D<><>0<>1<><>::
+hand_pose_area.gd::GDScript::5779289620165391260::1778266533::0::1::::XRToolsHandPoseArea<>Area3D<>res://addons/godot-xr-tools/editor/icons/hand.svg<>0<>1<><>::
 hand_pose_area.tscn::PackedScene::7362773760472235427::1778266533::0::1::::<><><>0<>0<><>::uid://colsb5moktl1e::::res://addons/godot-xr-tools/objects/hand_pose_area.gd
 interactable_area.gd::GDScript::347185945402834194::1778266533::0::1::::XRToolsInteractableArea<>Area3D<><>0<>1<><>::
 interactable_body.gd::GDScript::2575578222728031975::1778266533::0::1::::XRToolsInteractableBody<>Node3D<><>0<>0<><>::
 pickable.gd::GDScript::2773154078597290541::1778322227::0::1::::XRToolsPickable<>RigidBody3D<><>0<>1<><>::
 pickable.tscn::PackedScene::7113709148256139755::1778266533::0::1::::<><><>0<>0<><>::uid://bfrlpbsqg5lqr::::res://addons/godot-xr-tools/objects/pickable.gd
-return_to_snap_zone.gd::GDScript::3888260828711649995::1778266533::0::1::::XRToolsReturnToSnapZone<>Node<><>0<>1<><>::
+return_to_snap_zone.gd::GDScript::3888260828711649995::1778266533::0::1::::XRToolsReturnToSnapZone<>Node<>res://addons/godot-xr-tools/editor/icons/hand.svg<>0<>1<><>::
 snap_path.gd::GDScript::3141322921554714249::1778266533::0::1::::XRToolsSnapPath<>XRToolsSnapZone<><>0<>1<><>::
 snap_path.tscn::PackedScene::8461011181758791295::1778266533::0::1::::<><><>0<>0<><>::uid://bk0xen1ol7xb2::::res://addons/godot-xr-tools/objects/snap_path.gd
 snap_path_guide.gd::GDScript::8008805809283912134::1778266533::0::1::::XRToolsSnapPathGuide<>Marker3D<><>0<>1<><>::
@@ -345,7 +347,7 @@ viewport_2d_in_3d_body.gd::GDScript::5850247003613046649::1778266533::0::1::::<>
 virtual_keyboard.tscn::PackedScene::7586696399004442898::1778266533::0::1::::<><><>0<>0<><>::uid://clujaf3u776a3::::res://addons/godot-xr-tools/objects/viewport_2d_in_3d.tscn<>uid://lauwp8okd1vh::::res://addons/godot-xr-tools/objects/keyboard/virtual_keyboard_2d.tscn
 wind_area.gd::GDScript::7043128906333560210::1778266533::0::1::::XRToolsWindArea<>Area3D<><>0<>1<><>::
 wind_area.tscn::PackedScene::912595649932044505::1778266533::0::1::::<><><>0<>0<><>::uid://c7l0klrkdolyw::::res://addons/godot-xr-tools/objects/wind_area.gd
-world_grab_area.gd::GDScript::6211861543592167389::1778266533::0::1::::XRToolsWorldGrabArea<>Area3D<><>0<>1<><>::
+world_grab_area.gd::GDScript::6211861543592167389::1778266533::0::1::::XRToolsWorldGrabArea<>Area3D<>res://addons/godot-xr-tools/editor/icons/hand.svg<>0<>1<><>::
 world_grab_area.tscn::PackedScene::2172754393689871013::1778266533::0::1::::<><><>0<>0<><>::uid://curcpmtyhxa1b::::res://addons/godot-xr-tools/objects/world_grab_area.gd
 ::res://addons/godot-xr-tools/objects/force_body/::1778266533
 force_body.gd::GDScript::9039665655551723039::1778266533::0::1::::XRToolsForceBody<>AnimatableBody3D<><>0<>1<><>::
@@ -377,7 +379,7 @@ ground_physics.gd::GDScript::3492683074822187812::1778266533::0::1::::XRToolsGro
 ground_physics.tscn::PackedScene::997832555570006567::1778266533::0::1::::<><><>0<>0<><>::uid://bp048k3fcdvo3::::res://addons/godot-xr-tools/overrides/ground_physics.gd
 ground_physics_settings.gd::GDScript::5416127152931302008::1778266533::0::1::::XRToolsGroundPhysicsSettings<>Resource<><>0<>1<><>::
 ::res://addons/godot-xr-tools/player/::1778266533
-player_body.gd::GDScript::5536078664321146406::1778266533::0::1::::XRToolsPlayerBody<>CharacterBody3D<><>0<>1<><>::
+player_body.gd::GDScript::5536078664321146406::1778266533::0::1::::XRToolsPlayerBody<>CharacterBody3D<>res://addons/godot-xr-tools/editor/icons/body.svg<>0<>1<><>::
 player_body.tscn::PackedScene::7771578483331639637::1778266533::0::1::::<><><>0<>0<><>::uid://ck4yn3hxuobj7::::res://addons/godot-xr-tools/player/player_body.gd
 ::res://addons/godot-xr-tools/player/fade/::1778266533
 fade_collision.gd::GDScript::1145694213095475293::1778266533::0::1::::XRToolsFadeCollision<>Node3D<><>0<>1<><>::
@@ -387,8 +389,8 @@ poke.gd::GDScript::7276990131353309525::1778266533::0::1::::XRToolsPoke<>Node3D<
 poke.tscn::PackedScene::3023656018114741839::1778266533::0::1::::<><><>0<>0<><>::uid://dbxa71yertw7v::::res://addons/godot-xr-tools/player/poke/poke.gd<>uid://bsrl2m5idli7k::::res://addons/godot-xr-tools/player/poke/poke_body.gd<>uid://dff408qq7s26e::::res://addons/godot-xr-tools/rumble/rumbler.gd<>uid://brci6umrcd157::::res://addons/godot-xr-tools/rumble/tap_rumble.tres
 poke_body.gd::GDScript::3685631071344832754::1778266533::0::1::::<>XRToolsForceBody<><>0<>1<><>::
 ::res://addons/godot-xr-tools/rumble/::1778266533
-rumbler.gd::GDScript::7522335354435508510::1778266533::0::1::::XRToolsRumbler<>Node<><>0<>1<><>::
-rumble_event.gd::GDScript::4274235247303295214::1778266533::0::1::::XRToolsRumbleEvent<>Resource<><>0<>0<><>::
+rumbler.gd::GDScript::7522335354435508510::1778266533::0::1::::XRToolsRumbler<>Node<>res://addons/godot-xr-tools/editor/icons/rumble.svg<>0<>1<><>::
+rumble_event.gd::GDScript::4274235247303295214::1778266533::0::1::::XRToolsRumbleEvent<>Resource<>res://addons/godot-xr-tools/editor/icons/rumble.svg<>0<>0<><>::
 rumble_manager.gd::GDScript::4140949083461338334::1778266533::0::1::::<>Node<><>0<>0<><>::
 rumble_manager_queue.gd::GDScript::7400898257367759263::1778266533::0::1::::XRToolsRumbleManagerQueue<>Resource<><>0<>0<><>::
 tap_rumble.tres::Resource/XRToolsRumbleEvent::3584301946380834396::1778266533::0::1::::<><>res://addons/godot-xr-tools/editor/icons/rumble.svg<>0<>0<><>::uid://b15qba0ch13uw::::res://addons/godot-xr-tools/rumble/rumble_event.gd
@@ -418,7 +420,7 @@ Pool table 2.jpg::CompressedTexture2D::6428919317920844449::1342807730::17790191
 Pool table 3.jpg::CompressedTexture2D::8106253616322729579::1342807810::1779019105::1::::<><><>0<>0<>34eea688f06a5a7215cb856d84eda45d<>res://.godot/imported/Pool table 3.jpg-b09861193f19bc92207526201384bd67.ctex::
 Pool Table Felt.jpg::CompressedTexture2D::9129955966159770409::1342727608::1779019106::1::::<><><>0<>0<>987d7fb46d7db2c765133f317b483183<>res://.godot/imported/Pool Table Felt.jpg-57fb1a8d04fefc95bc742c7dd2334f8c.ctex::
 pool_table.blend::PackedScene::5878061189110808013::1779020238::1779612329::1::::<><><>0<>0<>8381f9d0af49f2b6be89a052e33344a6<>res://.godot/imported/pool_table.blend-b7b97399d0fd90f8b975f54d71b91a38.scn::uid://c33q7st0n5v7h::::res://assets/textures/MAHOGANY.JPG
-::res://assets/balls/::1779619471
+::res://assets/balls/::1779619511
 10521_Pool-Balls_v1_diffuse.jpg::CompressedTexture2D::7294170580658312977::1306233512::1779619511::1::::<><><>0<>0<>9a2c2c2a482cc7876a51003caeb37973<>res://.godot/imported/10521_Pool-Balls_v1_diffuse.jpg-e64f698735340be88d1ee5069eecc204.bptc.ctex<*>res://.godot/imported/10521_Pool-Balls_v1_diffuse.jpg-e64f698735340be88d1ee5069eecc204.astc.ctex::
 10521_Pool-Balls_v1_IT-2_001.fbx::PackedScene::4824329224553055884::1779614536::1779614543::1::::<><><>0<>0<>1baa4f201d7ec6a427a90a09560f5b49<>res://.godot/imported/10521_Pool-Balls_v1_IT-2_001.fbx-cb2823a67074a0e05125bb48007f71af.scn::uid://db6l6n46qwpaf::::res://assets/balls/10521_Pool-Balls_v1_diffuse.jpg
 10521_Pool-Balls_v1_IT-2_002.fbx::PackedScene::4382758760068773326::1779614536::1779614543::1::::<><><>0<>0<>ba7e320cda1e5b7af040b29a823b442d<>res://.godot/imported/10521_Pool-Balls_v1_IT-2_002.fbx-7c0c16cb153810ba17fe5676f2ac39da.scn::uid://db6l6n46qwpaf::::res://assets/balls/10521_Pool-Balls_v1_diffuse.jpg
@@ -522,10 +524,11 @@ zone_wrist_ui.tscn::PackedScene::4354989004482504834::1778266533::0::1::::<><><>
 ::res://game/zones/house_back_yard/::1778266533
 house_back_yard_zone.tscn::PackedScene::558963294998333541::1778266533::0::1::::<><><>0<>0<><>::uid://cvn48xcmsmkrb::::res://game/zones/zone_base.tscn<>uid://cqs6que52ytcg::::res://assets/prototype_materials/dry_grass.tres<>uid://er867l7dl10j::::res://default_env.tres<>uid://d0bvs2b3oa3q7::::res://components/helpers/scatter.gd<>uid://cpugbtukttkfj::::res://game/zones/house_back_yard/house_back_yard_zone_info.tres<>uid://c386ygo86nqfc::::res://assets/prototype_materials/wood_brown.tres<>uid://b1o2xnr4gi6r4::::res://assets/prototype_materials/sandstone.tres<>uid://cjylinr1vdjcw::::res://assets/prototype_materials/dark_brown.tres<>uid://vm423o6hdlya::::res://components/helpers/zone_switch_area.tscn<>uid://chch4r7wddwdj::::res://game/objects/storage/storage_box.tscn
 house_back_yard_zone_info.tres::Resource/ZoneInfo::5867328694108631267::1778266533::0::1::::<><><>0<>0<><>::res://components/persistent/persistent_zone_info.gd
-::res://game/zones/house_interior/::1779612432
-game_manager.gd::GDScript::9108748526229905834::1779025477::0::1::::<>Node<><>0<>0<><>::
-house_interior_zone.tscn::PackedScene::3653843042530777061::1779612432::0::1::::<><><>0<>0<><>::uid://cvn48xcmsmkrb::::res://game/zones/zone_base.tscn<>uid://er867l7dl10j::::res://default_env.tres<>uid://c386ygo86nqfc::::res://assets/prototype_materials/wood_brown.tres<>uid://cjylinr1vdjcw::::res://assets/prototype_materials/dark_brown.tres<>uid://d1lgdwh7pv220::::res://game/zones/house_interior/house_interior_zone_info.tres<>uid://csepeix2yvih::::res://assets/prototype_materials/grass.tres<>uid://c7prktlpm7tmm::::res://assets/prototype_materials/forest.tres<>uid://d0bvs2b3oa3q7::::res://components/helpers/scatter.gd<>uid://vm423o6hdlya::::res://components/helpers/zone_switch_area.tscn<>uid://ltse545786pj::::res://game/objects/storage/mesa.tscn<>uid://87ayr1op44nh::::res://game/items/backpack/backpack.tscn
+::res://game/zones/house_interior/::1779636970
+game_manager.gd::GDScript::9108748526229905834::1779621374::0::1::::<>Node<><>0<>0<><>::
+house_interior_zone.tscn::PackedScene::3653843042530777061::1779636970::0::1::::<><><>0<>0<><>::uid://cvn48xcmsmkrb::::res://game/zones/zone_base.tscn<>uid://er867l7dl10j::::res://default_env.tres<>uid://c386ygo86nqfc::::res://assets/prototype_materials/wood_brown.tres<>uid://cjylinr1vdjcw::::res://assets/prototype_materials/dark_brown.tres<>uid://d1lgdwh7pv220::::res://game/zones/house_interior/house_interior_zone_info.tres<>uid://csepeix2yvih::::res://assets/prototype_materials/grass.tres<>uid://c7prktlpm7tmm::::res://assets/prototype_materials/forest.tres<>uid://d0bvs2b3oa3q7::::res://components/helpers/scatter.gd<>uid://vm423o6hdlya::::res://components/helpers/zone_switch_area.tscn<>uid://ltse545786pj::::res://game/objects/storage/mesa.tscn<>uid://bwd2j4nq17j8::::res://game/zones/house_interior/scoreboard_3d.gd<>uid://87ayr1op44nh::::res://game/items/backpack/backpack.tscn<>uid://dkaybvmschwkk::::res://score_board_mesh.tscn
 house_interior_zone_info.tres::Resource/ZoneInfo::9007250968103286387::1778266533::0::1::::<><><>0<>0<><>::res://components/persistent/persistent_zone_info.gd
+scoreboard_3d.gd::GDScript::115836039763659523::1779621255::0::1::::<>Node3D<><>0<>0<><>::
 ::res://game/zones/outside/::1778266533
 outside_zone.tscn::PackedScene::5405749255779180350::1778266533::0::1::::<><><>0<>0<><>::uid://cvn48xcmsmkrb::::res://game/zones/zone_base.tscn<>uid://csepeix2yvih::::res://assets/prototype_materials/grass.tres<>uid://c7prktlpm7tmm::::res://assets/prototype_materials/forest.tres<>uid://to5lown6orfd::::res://game/zones/outside/outside_zone_info.tres<>res://components/helpers/scatter.gd<>uid://c386ygo86nqfc::::res://assets/prototype_materials/wood_brown.tres<>uid://cjylinr1vdjcw::::res://assets/prototype_materials/dark_brown.tres<>uid://ccdofvku4c7w3::::res://assets/prototype_materials/stone_grey.tres<>uid://vm423o6hdlya::::res://components/helpers/zone_switch_area.tscn<>uid://er867l7dl10j::::res://default_env.tres<>uid://c4rpcr7s5pt3v::::res://game/items/rock/rock.tscn<>uid://chch4r7wddwdj::::res://game/objects/storage/storage_box.tscn<>uid://dbepe4i2q62yy::::res://game/items/crate/crate.tscn<>uid://c33bpwxnrb0gr::::res://game/items/toolbox/toolbox.tscn
 outside_zone_info.tres::Resource/ZoneInfo::1364331241140656113::1778266533::0::1::::<><><>0<>0<><>::res://components/persistent/persistent_zone_info.gd
