@@ -1,4 +1,4 @@
-[gd_scene load_steps=51 format=3 uid="uid://bsb7i42nbkdp2"]
+[gd_scene load_steps=49 format=3 uid="uid://bsb7i42nbkdp2"]
 
 [ext_resource type="PackedScene" uid="uid://cvn48xcmsmkrb" path="res://game/zones/zone_base.tscn" id="1_4sjqh"]
 [ext_resource type="Environment" uid="uid://er867l7dl10j" path="res://default_env.tres" id="2_42k30"]
@@ -8,7 +8,6 @@
 [ext_resource type="Material" uid="uid://csepeix2yvih" path="res://assets/prototype_materials/grass.tres" id="4_8oeg0"]
 [ext_resource type="Material" uid="uid://c7prktlpm7tmm" path="res://assets/prototype_materials/forest.tres" id="5_60arm"]
 [ext_resource type="Script" uid="uid://d0bvs2b3oa3q7" path="res://components/helpers/scatter.gd" id="6_sr5e8"]
-[ext_resource type="PackedScene" uid="uid://vm423o6hdlya" path="res://components/helpers/zone_switch_area.tscn" id="7_jpwgk"]
 [ext_resource type="PackedScene" uid="uid://ltse545786pj" path="res://game/objects/storage/mesa.tscn" id="11_2m2tq"]
 [ext_resource type="Script" uid="uid://bwd2j4nq17j8" path="res://game/zones/house_interior/scoreboard_3d.gd" id="12_4agua"]
 [ext_resource type="PackedScene" uid="uid://87ayr1op44nh" path="res://game/items/backpack/backpack.tscn" id="12_4n3xy"]
@@ -163,9 +162,6 @@ rings = 1
 height = 0.05
 radius = 1.0
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_rpfc0"]
-size = Vector3(1, 3, 0.2)
-
 [sub_resource type="PlaneMesh" id="PlaneMesh_miobi"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_s8rbw"]
@@ -178,6 +174,9 @@ albedo_texture = SubResource("ViewportTexture_s8rbw")
 
 [node name="HouseInteriorZone" instance=ExtResource("1_4sjqh")]
 zone_info = ExtResource("3_x42ux")
+
+[node name="XROrigin3D" parent="." index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.7425585)
 
 [node name="CollisionHandLeft" parent="XROrigin3D/LeftHand" index="0"]
 collision_layer = 131072
@@ -494,37 +493,19 @@ mesh = SubResource("CylinderMesh_ll8no")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 shape = SubResource("CylinderShape3D_ns35b")
 
-[node name="ToOutside" parent="." index="3" instance=ExtResource("7_jpwgk")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8.6)
-zone_scene = "res://game/zones/outside/outside_zone.tscn"
-spawn_node_name = "FromHouseInterior"
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="ToOutside" index="0"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
-shape = SubResource("BoxShape3D_rpfc0")
-
-[node name="FromOutside" type="Marker3D" parent="." index="4"]
+[node name="FromOutside" type="Marker3D" parent="." index="3"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7.5)
 
-[node name="ToBackYard" parent="." index="5" instance=ExtResource("7_jpwgk")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8.6)
-zone_scene = "res://game/zones/house_back_yard/house_back_yard_zone.tscn"
-spawn_node_name = "FromHouseInterior"
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="ToBackYard" index="0"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
-shape = SubResource("BoxShape3D_rpfc0")
-
-[node name="FromBackYard" type="Marker3D" parent="." index="6"]
+[node name="FromBackYard" type="Marker3D" parent="." index="4"]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, -7.5)
 
-[node name="Backpack" parent="." index="7" instance=ExtResource("12_4n3xy")]
+[node name="Backpack" parent="." index="5" instance=ExtResource("12_4n3xy")]
 transform = Transform3D(1, 0, 0, 0, -0.209823, -0.977739, 0, 0.977739, -0.209823, -1.65298, 1.01782, 5.83564)
 
-[node name="Mesa" parent="." index="8" instance=ExtResource("11_2m2tq")]
+[node name="Mesa" parent="." index="6" instance=ExtResource("11_2m2tq")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 1.0959913, -0.35730398)
 
-[node name="scoreboard3D" type="Node3D" parent="." index="9"]
+[node name="scoreboard3D" type="Node3D" parent="." index="7"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 3.4224725)
 script = ExtResource("12_4agua")
 

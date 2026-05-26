@@ -89,6 +89,7 @@ func _ready():
 	if Engine.is_editor_hint():
 		return
 
+	main_scene = "res://game/zones/house_interior/house_interior_zone.tscn"
 	# Specify the camera to track
 	if xr_camera:
 		$LoadingScreen.set_camera(xr_camera)
