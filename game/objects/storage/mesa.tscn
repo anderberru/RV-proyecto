@@ -177,7 +177,7 @@ ball_number = 2
 [node name="10521_Pool-Balls_v1_IT-2_002" parent="bolas/RigidBody3D2" instance=ExtResource("6_nxtie")]
 
 [node name="RigidBody3D3" parent="bolas" groups=["ball"] instance=ExtResource("1_wv2wp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.47312355, 0.23817992, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5033615, 0.23817992, 0.435364)
 ball_number = 3
 
 [node name="10521_Pool-Balls_v1_IT-2_003" parent="bolas/RigidBody3D3" instance=ExtResource("7_ln3bb")]
@@ -237,7 +237,7 @@ ball_number = 8
 [node name="10521_Pool-Balls_v1_IT-2_012" parent="bolas/RigidBody3D12" instance=ExtResource("16_4lahq")]
 
 [node name="RigidBody3D13" parent="bolas" groups=["ball"] instance=ExtResource("1_wv2wp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55888784, 0.23817992, -0.26134133)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5167285, 0.23817992, -0.7541394)
 ball_number = 8
 
 [node name="10521_Pool-Balls_v1_IT-2_013" parent="bolas/RigidBody3D13" instance=ExtResource("17_6cqtg")]

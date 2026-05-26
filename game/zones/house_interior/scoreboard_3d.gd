@@ -1,10 +1,10 @@
 extends Node3D
 
-@onready var turn_label = $SubViewport/Control/VBoxContainer/turn
-@onready var player_type_label = $SubViewport/Control/VBoxContainer/HBoxContainer/VBoxContainer/BallType
-@onready var player_score_label = $SubViewport/Control/VBoxContainer/HBoxContainer/VBoxContainer/score
-@onready var bot_type_label = $SubViewport/Control/VBoxContainer/HBoxContainer/VBoxContainerBot/BallType
-@onready var bot_score_label = $SubViewport/Control/VBoxContainer/HBoxContainer/VBoxContainerBot/score
+@onready var turn_label = $SubViewportContainer/SubViewport/Control/VBoxContainer/turn
+@onready var player_type_label = $SubViewportContainer/SubViewport/Control/VBoxContainer/HBoxContainer/VBoxContainer/BallType
+@onready var player_score_label = $SubViewportContainer/SubViewport/Control/VBoxContainer/HBoxContainer/VBoxContainer/score
+@onready var bot_type_label = $SubViewportContainer/SubViewport/Control/VBoxContainer/HBoxContainer/VBoxContainerBot/BallType
+@onready var bot_score_label = $SubViewportContainer/SubViewport/Control/VBoxContainer/HBoxContainer/VBoxContainerBot/score
 
 func _ready():
 	GameManager.turn_changed.connect(_on_turn_changed)
