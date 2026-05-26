@@ -2,7 +2,6 @@
 class_name XRToolsStaging
 extends Node3D
 
-
 ## XR Tools Staging Class
 ##
 ## When creating a game with multiple levels where you want to
@@ -90,6 +89,7 @@ func _ready():
 		return
 
 	main_scene = "res://game/zones/house_interior/house_interior_zone.tscn"
+	
 	# Specify the camera to track
 	if xr_camera:
 		$LoadingScreen.set_camera(xr_camera)

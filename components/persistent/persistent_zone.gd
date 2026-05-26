@@ -25,6 +25,7 @@ func is_xr_class(p_name : String) -> bool:
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	# call the base
+	
 	super()
 
 
