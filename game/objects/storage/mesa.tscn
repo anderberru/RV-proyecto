@@ -142,7 +142,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15057373, -0.33877563, 0.00
 shape = SubResource("BoxShape3D_ste63")
 
 [node name="XRToolsPickable" parent="." instance=ExtResource("1_skgun")]
-transform = Transform3D(0.0018674879, -0.9999983, 0, 0.9999983, 0.0018674879, 0, 0, 0, 1, 0, 0.17453039, -0.6742437)
+transform = Transform3D(0.0018674879, -0.9999983, 0, 0.9999983, 0.0018674879, 0, 0, 0, 1, 0, 0.1764943, -1.0037096)
 
 [node name="bolas" type="Node3D" parent="."]
 

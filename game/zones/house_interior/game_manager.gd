@@ -13,6 +13,7 @@ var balls_pocketed_this_turn: Array = []
 var cue_ball_pocketed: bool = false
 var balls_moving: bool = false
 var cue_ball_start_pos: Vector3
+var resetting_cue_ball := false
 
 signal ball_type_assigned
 signal score_changed
@@ -24,7 +25,15 @@ func _ready():
 	for ball in get_tree().get_nodes_in_group("ball"):
 		if ball.is_cue_ball:
 			cue_ball_start_pos = ball.global_position
+		# congelar bolas al inicio
+		ball.freeze = true
 	print("GameManager ready")
+	# esperar a que físicas estabilicen
+	await get_tree().create_timer(1.0).timeout
+
+	# desbloquear bolas
+	for ball in get_tree().get_nodes_in_group("ball"):
+		ball.freeze = false
 		
 var _pockets_connected := false
 
@@ -42,25 +51,69 @@ func _ensure_pockets_connected() -> void:
 var _balls_settling_time := 0.0
 
 func _physics_process(delta):
+	if Input.is_key_pressed(KEY_R):
+
+		var cue_ball = get_tree().get_first_node_in_group("bola_blanca")
+
+		cue_ball.global_position = Vector3(0, 2, 0)
+	
+	#if not balls_moving and _any_ball_moving(): # para pruebas
+	#	on_cue_strike()
+	
 	if balls_moving:
 		if _any_ball_moving():
+			print("still moving")
 			_balls_settling_time = 0.0
 		else:
+			print("balls stopped")
 			_balls_settling_time += delta
 			if _balls_settling_time > 0.5:
+				print("ENDING TURN")
 				_balls_settling_time = 0.0
 				balls_moving = false
 				_end_turn()
 
 func _any_ball_moving() -> bool:
+
 	for ball in get_tree().get_nodes_in_group("ball"):
+
 		if ball.freeze:
 			continue
-		if ball.linear_velocity.length() > 0.05:
+
+		var speed = ball.linear_velocity.length()
+		var angular = ball.angular_velocity.length()
+
+		if speed < 0.1:
+			ball.linear_velocity = Vector3.ZERO
+
+		if angular < 0.1:
+			ball.angular_velocity = Vector3.ZERO
+
+		if speed > 0.1 or angular > 0.1:
 			return true
+
 	return false
+
 	
 func on_ball_pocketed(ball: Node) -> void:
+
+	print("pocket detected: ", ball.name)
+	print(ball)
+	print(ball.is_cue_ball)
+	if ball.is_cue_ball:
+		print("foul")
+		_handle_foul()
+		return
+
+	balls_pocketed_this_turn.append(ball)
+
+	ball.hide()
+	ball.freeze = true
+	
+func on_ball_pocketed2(ball: Node) -> void:
+	if resetting_cue_ball and ball.is_cue_ball:
+		return
+		
 	balls_pocketed_this_turn.append(ball)
 	if ball.is_cue_ball:
 		cue_ball_pocketed = true
@@ -125,6 +178,41 @@ func _end_turn() -> void:
 		# if PLAYER — just wait for next shot
 		
 func _handle_foul() -> void:
+
+	print("FOUL")
+
+	balls_moving = false
+
+	var cue_ball = get_tree().get_first_node_in_group("bola_blanca")
+
+	if not cue_ball:
+		return
+
+	cue_ball.visible = false
+	cue_ball.freeze = true
+
+	cue_ball.linear_velocity = Vector3.ZERO
+	cue_ball.angular_velocity = Vector3.ZERO
+
+	await get_tree().create_timer(1.0).timeout
+
+	print("RESPAWNING")
+
+	cue_ball.global_position = cue_ball_start_pos + Vector3(0, 0.3, 0)
+
+	cue_ball.visible = true
+
+	await get_tree().physics_frame
+
+	cue_ball.freeze = false
+	cue_ball.sleeping = false
+
+	_switch_turn()
+	
+	
+func _handle_foul2() -> void:
+	print("FOUL")
+	#resetting_cue_ball = true
 	for ball in get_tree().get_nodes_in_group("ball"):
 		if ball.is_cue_ball:
 			print("Bola blanca tp")
@@ -133,8 +221,19 @@ func _handle_foul() -> void:
 			ball.angular_velocity = Vector3.ZERO
 
 			# Mover la bola a la nueva posición global
-			ball.global_position = cue_ball_start_pos
+			ball.freeze = true
+
+			ball.global_position = cue_ball_start_pos + Vector3(0, 0.2, 0)
+
+			await get_tree().physics_frame
+
+			ball.freeze = false
+			ball.sleeping = false
+			ball.visible = true
+			break
 	
+	await get_tree().create_timer(1.0).timeout
+	#resetting_cue_ball = false
 	# Cue ball in hand for opponent
 	_switch_turn()
 	
