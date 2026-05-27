@@ -33,6 +33,8 @@ func _ready():
 
 	# desbloquear bolas
 	for ball in get_tree().get_nodes_in_group("ball"):
+		if ball.is_cue_ball:
+			cue_ball_start_pos = ball.global_position
 		ball.freeze = false
 		
 var _pockets_connected := false
@@ -52,10 +54,9 @@ var _balls_settling_time := 0.0
 
 func _physics_process(delta):
 	if Input.is_key_pressed(KEY_R):
-
 		var cue_ball = get_tree().get_first_node_in_group("bola_blanca")
-
-		cue_ball.global_position = Vector3(0, 2, 0)
+		#cue_ball.global_position = Vector3(0, 2, 0)
+		cue_ball.global_position = cue_ball_start_pos + Vector3(0, 1.3, 0)
 	
 	#if not balls_moving and _any_ball_moving(): # para pruebas
 	#	on_cue_strike()
