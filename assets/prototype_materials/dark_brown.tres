@@ -1,8 +1,12 @@
-[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://cjylinr1vdjcw"]
+[gd_resource type="StandardMaterial3D" load_steps=3 format=3 uid="uid://cjylinr1vdjcw"]
 
-[ext_resource type="Texture2D" uid="uid://b28f4me1ublg4" path="res://assets/prototype_materials/pattern.png" id="1_j2vlk"]
+[sub_resource type="Gradient" id="Gradient_vcd13"]
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_0ft6s"]
+gradient = SubResource("Gradient_vcd13")
 
 [resource]
-albedo_color = Color(0.305882, 0.207843, 0.141176, 1)
-albedo_texture = ExtResource("1_j2vlk")
+albedo_texture = SubResource("GradientTexture1D_0ft6s")
+metallic = 1.0
 uv1_triplanar = true

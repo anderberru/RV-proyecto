@@ -1,4 +1,4 @@
-[gd_scene load_steps=46 format=3 uid="uid://bsb7i42nbkdp2"]
+[gd_scene load_steps=47 format=3 uid="uid://bsb7i42nbkdp2"]
 
 [ext_resource type="PackedScene" uid="uid://cvn48xcmsmkrb" path="res://game/zones/zone_base.tscn" id="1_4sjqh"]
 [ext_resource type="Environment" uid="uid://er867l7dl10j" path="res://default_env.tres" id="2_42k30"]
@@ -6,11 +6,10 @@
 [ext_resource type="Material" uid="uid://cjylinr1vdjcw" path="res://assets/prototype_materials/dark_brown.tres" id="3_f5fy3"]
 [ext_resource type="Resource" uid="uid://d1lgdwh7pv220" path="res://game/zones/house_interior/house_interior_zone_info.tres" id="3_x42ux"]
 [ext_resource type="Material" uid="uid://csepeix2yvih" path="res://assets/prototype_materials/grass.tres" id="4_8oeg0"]
-[ext_resource type="Material" uid="uid://c7prktlpm7tmm" path="res://assets/prototype_materials/forest.tres" id="5_60arm"]
 [ext_resource type="Script" uid="uid://d0bvs2b3oa3q7" path="res://components/helpers/scatter.gd" id="6_sr5e8"]
 [ext_resource type="PackedScene" uid="uid://ltse545786pj" path="res://game/objects/storage/mesa.tscn" id="11_2m2tq"]
+[ext_resource type="Script" uid="uid://1s1nxxry1xyr" path="res://game/zones/house_interior/out_of_bounds.gd" id="11_vu5sp"]
 [ext_resource type="Script" uid="uid://bwd2j4nq17j8" path="res://game/zones/house_interior/scoreboard_3d.gd" id="12_4agua"]
-[ext_resource type="PackedScene" uid="uid://dbltaqdc11kwa" path="res://game/DesktopPlayer.tscn" id="12_vu5sp"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_2m2tq"]
 animation = &"Grip"
@@ -81,15 +80,8 @@ size = Vector2(20, 20)
 [sub_resource type="BoxShape3D" id="BoxShape3D_7i35n"]
 size = Vector3(20, 1, 20)
 
-[sub_resource type="QuadMesh" id="QuadMesh_fjuju"]
-material = ExtResource("5_60arm")
-size = Vector2(20, 4)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_65y34"]
-size = Vector3(20, 4, 1)
-
 [sub_resource type="QuadMesh" id="QuadMesh_ympj7"]
-size = Vector2(0.02, 0.1)
+size = Vector2(0.005, 0.1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cpr52"]
 cull_mode = 2
@@ -143,6 +135,7 @@ size = Vector3(1, 2.875, 0.1)
 size = Vector3(1, 2.875, 0.1)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_miobi"]
+size = Vector2(2, 1.414)
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_s8rbw"]
 viewport_path = NodePath("scoreboard3D/SubViewportContainer/SubViewport")
@@ -152,13 +145,24 @@ resource_local_to_scene = true
 shading_mode = 0
 albedo_texture = SubResource("ViewportTexture_s8rbw")
 
+[sub_resource type="PlaneMesh" id="PlaneMesh_jwofx"]
+size = Vector2(2, 2.044)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_jwofx"]
+viewport_path = NodePath("howtoplay3D/SubViewportContainer/SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2m2tq"]
+resource_local_to_scene = true
+shading_mode = 0
+albedo_texture = SubResource("ViewportTexture_jwofx")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jwofx"]
+size = Vector3(21.081894, 2.321167, 19.116432)
+
 [node name="HouseInteriorZone" instance=ExtResource("1_4sjqh")]
 zone_info = ExtResource("3_x42ux")
 
-[node name="DesktopPlayer" parent="." index="0" instance=ExtResource("12_vu5sp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5243002, 2.275103)
-
-[node name="XROrigin3D" parent="." index="1"]
+[node name="XROrigin3D" parent="." index="0"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.7425585)
 
 [node name="CollisionHandLeft" parent="XROrigin3D/LeftHand" index="0"]
@@ -223,7 +227,7 @@ grab_distance = 0.3
 grab_collision_mask = 327685
 ranged_collision_mask = 5
 
-[node name="World" type="Node3D" parent="." index="2"]
+[node name="World" type="Node3D" parent="." index="1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="World" index="0"]
@@ -235,70 +239,30 @@ transform = Transform3D(-0.707107, -0.5, 0.5, 0, 0.707107, 0.707107, -0.707107, 
 [node name="Ground" type="StaticBody3D" parent="World" index="2"]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="World/Ground" index="0"]
-transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0)
+transform = Transform3D(11.733498, 0, 0, 0, -2.2374739e-07, 1.0000002, 0, -5.1187425, -4.371141e-08, 0, 0, 0)
 mesh = SubResource("QuadMesh_ss6of")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="World/Ground" index="1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 shape = SubResource("BoxShape3D_7i35n")
 
-[node name="Boundary1" type="StaticBody3D" parent="World" index="3"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -10)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="World/Boundary1" index="0"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.5)
-mesh = SubResource("QuadMesh_fjuju")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Boundary1" index="1"]
-shape = SubResource("BoxShape3D_65y34")
-
-[node name="Boundary2" type="StaticBody3D" parent="World" index="4"]
-transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 10, 2, 0)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="World/Boundary2" index="0"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.5)
-mesh = SubResource("QuadMesh_fjuju")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Boundary2" index="1"]
-shape = SubResource("BoxShape3D_65y34")
-
-[node name="Boundary3" type="StaticBody3D" parent="World" index="5"]
-transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0, 2, 10)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="World/Boundary3" index="0"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.5)
-mesh = SubResource("QuadMesh_fjuju")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Boundary3" index="1"]
-shape = SubResource("BoxShape3D_65y34")
-
-[node name="Boundary4" type="StaticBody3D" parent="World" index="6"]
-transform = Transform3D(1.31134e-07, 0, 1, 0, 1, 0, -1, 0, 1.31134e-07, -10, 2, 0)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="World/Boundary4" index="0"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.5)
-mesh = SubResource("QuadMesh_fjuju")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Boundary4" index="1"]
-shape = SubResource("BoxShape3D_65y34")
-
-[node name="Grass1" type="Node3D" parent="World" index="7"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.05, 0)
+[node name="Grass1" type="Node3D" parent="World" index="3"]
+transform = Transform3D(41.07026, 0, 0, 0, 1, 0, 0, 0, 5.1035757, -7, 0.05, 0)
 script = ExtResource("6_sr5e8")
 extend = Vector3(3, 0, 10)
 instance_count = 2000
 mesh = SubResource("QuadMesh_ympj7")
 material_override = SubResource("StandardMaterial3D_cpr52")
 
-[node name="Grass2" type="Node3D" parent="World" index="8"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0.05, 0)
+[node name="Grass2" type="Node3D" parent="World" index="4"]
+transform = Transform3D(9.766755, 0, 0, 0, 1, 0, 0, 0, 2.9157817, -1.7352734, 0.05, 0)
 script = ExtResource("6_sr5e8")
 extend = Vector3(3, 0, 10)
 instance_count = 2000
 mesh = SubResource("QuadMesh_ympj7")
 material_override = SubResource("StandardMaterial3D_cpr52")
 
-[node name="House" type="Node3D" parent="." index="3"]
+[node name="House" type="Node3D" parent="." index="2"]
 
 [node name="Floor" type="StaticBody3D" parent="House" index="0"]
 
@@ -356,7 +320,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 shape = SubResource("BoxShape3D_88dki")
 
 [node name="Base" type="MeshInstance3D" parent="House/LongWall2" index="1"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0026192665, 0.4943788, 0.0012021065)
 mesh = SubResource("BoxMesh_maljg")
 
 [node name="Top" type="MeshInstance3D" parent="House/LongWall2" index="2"]
@@ -461,16 +425,16 @@ mesh = SubResource("BoxMesh_tmdhs")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="House/BackYardWall/Door" index="1"]
 shape = SubResource("BoxShape3D_hamto")
 
-[node name="FromOutside" type="Marker3D" parent="." index="4"]
+[node name="FromOutside" type="Marker3D" parent="." index="3"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7.5)
 
-[node name="FromBackYard" type="Marker3D" parent="." index="5"]
+[node name="FromBackYard" type="Marker3D" parent="." index="4"]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, -7.5)
 
-[node name="Mesa" parent="." index="6" instance=ExtResource("11_2m2tq")]
+[node name="Mesa" parent="." index="5" instance=ExtResource("11_2m2tq")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 1.0959913, -0.35730398)
 
-[node name="scoreboard3D" type="Node3D" parent="." index="7"]
+[node name="scoreboard3D" type="Node3D" parent="." index="6"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 3.4224725)
 script = ExtResource("12_4agua")
 
@@ -480,6 +444,7 @@ offset_bottom = 40.0
 
 [node name="SubViewport" type="SubViewport" parent="scoreboard3D/SubViewportContainer" index="0"]
 handle_input_locally = false
+size = Vector2i(512, 362)
 render_target_update_mode = 4
 
 [node name="Control" type="Control" parent="scoreboard3D/SubViewportContainer/SubViewport" index="0"]
@@ -488,48 +453,257 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="scoreboard3D/SubViewportContainer/SubViewport/Control" index="0"]
+[node name="ColorRect" type="ColorRect" parent="scoreboard3D/SubViewportContainer/SubViewport/Control" index="0"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 550.0
+offset_bottom = 551.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0.14651838, 0.28351453, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="scoreboard3D/SubViewportContainer/SubViewport/Control" index="1"]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_right = 509.0
+offset_bottom = 510.0
 
-[node name="turn" type="Label" parent="scoreboard3D/SubViewportContainer/SubViewport/Control/VBoxContainer" index="0"]
+[node name="HSeparator2" type="HSeparator" parent="scoreboard3D/SubViewportContainer/SubViewport/Control/VBoxContainer" index="0"]
 layout_mode = 2
 
-[node name="HSeparator" type="HSeparator" parent="scoreboard3D/SubViewportContainer/SubViewport/Control/VBoxContainer" index="1"]
+[node name="turn" type="Label" parent="scoreboard3D/SubViewportContainer/SubViewport/Control/VBoxContainer" index="1"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="scoreboard3D/SubViewportContainer/SubViewport/Control/VBoxContainer" index="2"]
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="scoreboard3D/SubViewportContainer/SubViewport/Control/VBoxContainer" index="2"]
+[node name="HBoxContainer" type="HBoxContainer" parent="scoreboard3D/SubViewportContainer/SubViewport/Control/VBoxContainer" index="3"]
 layout_mode = 2
+theme_override_constants/separation = 150
+alignment = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="scoreboard3D/SubViewportContainer/SubViewport/Control/VBoxContainer/HBoxContainer" index="0"]
 layout_mode = 2
+theme_override_constants/separation = 30
 
 [node name="Player" type="Label" parent="scoreboard3D/SubViewportContainer/SubViewport/Control/VBoxContainer/HBoxContainer/VBoxContainer" index="0"]
 layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "PLAYER"
 
 [node name="BallType" type="Label" parent="scoreboard3D/SubViewportContainer/SubViewport/Control/VBoxContainer/HBoxContainer/VBoxContainer" index="1"]
 layout_mode = 2
+theme_override_font_sizes/font_size = 32
 
 [node name="score" type="Label" parent="scoreboard3D/SubViewportContainer/SubViewport/Control/VBoxContainer/HBoxContainer/VBoxContainer" index="2"]
 layout_mode = 2
+theme_override_font_sizes/font_size = 32
 
 [node name="VBoxContainerBot" type="VBoxContainer" parent="scoreboard3D/SubViewportContainer/SubViewport/Control/VBoxContainer/HBoxContainer" index="1"]
 layout_mode = 2
+theme_override_constants/separation = 30
 
 [node name="Player" type="Label" parent="scoreboard3D/SubViewportContainer/SubViewport/Control/VBoxContainer/HBoxContainer/VBoxContainerBot" index="0"]
 layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "BOT"
 
 [node name="BallType" type="Label" parent="scoreboard3D/SubViewportContainer/SubViewport/Control/VBoxContainer/HBoxContainer/VBoxContainerBot" index="1"]
 layout_mode = 2
+theme_override_font_sizes/font_size = 32
 
 [node name="score" type="Label" parent="scoreboard3D/SubViewportContainer/SubViewport/Control/VBoxContainer/HBoxContainer/VBoxContainerBot" index="2"]
 layout_mode = 2
+theme_override_font_sizes/font_size = 32
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="scoreboard3D" index="1"]
 transform = Transform3D(-4.371139e-08, 1, 0, 4.371139e-08, 1.9106855e-15, -1, -1, -4.371139e-08, -4.371139e-08, -4.481945, 0.73800755, -3.4506068)
 mesh = SubResource("PlaneMesh_miobi")
 surface_material_override/0 = SubResource("StandardMaterial3D_m02e4")
+
+[node name="scoreboard3D2" type="Node3D" parent="." index="7"]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.0034318, 1, -3.4082067)
+script = ExtResource("12_4agua")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="scoreboard3D2" index="0"]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="SubViewport" type="SubViewport" parent="scoreboard3D2/SubViewportContainer" index="0"]
+handle_input_locally = false
+size = Vector2i(512, 362)
+render_target_update_mode = 4
+
+[node name="Control" type="Control" parent="scoreboard3D2/SubViewportContainer/SubViewport" index="0"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ColorRect" type="ColorRect" parent="scoreboard3D2/SubViewportContainer/SubViewport/Control" index="0"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 550.0
+offset_bottom = 551.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0.14651838, 0.28351453, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="scoreboard3D2/SubViewportContainer/SubViewport/Control" index="1"]
+layout_mode = 0
+offset_right = 509.0
+offset_bottom = 510.0
+
+[node name="HSeparator2" type="HSeparator" parent="scoreboard3D2/SubViewportContainer/SubViewport/Control/VBoxContainer" index="0"]
+layout_mode = 2
+
+[node name="turn" type="Label" parent="scoreboard3D2/SubViewportContainer/SubViewport/Control/VBoxContainer" index="1"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="scoreboard3D2/SubViewportContainer/SubViewport/Control/VBoxContainer" index="2"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="scoreboard3D2/SubViewportContainer/SubViewport/Control/VBoxContainer" index="3"]
+layout_mode = 2
+theme_override_constants/separation = 150
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="scoreboard3D2/SubViewportContainer/SubViewport/Control/VBoxContainer/HBoxContainer" index="0"]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="Player" type="Label" parent="scoreboard3D2/SubViewportContainer/SubViewport/Control/VBoxContainer/HBoxContainer/VBoxContainer" index="0"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "PLAYER"
+
+[node name="BallType" type="Label" parent="scoreboard3D2/SubViewportContainer/SubViewport/Control/VBoxContainer/HBoxContainer/VBoxContainer" index="1"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+
+[node name="score" type="Label" parent="scoreboard3D2/SubViewportContainer/SubViewport/Control/VBoxContainer/HBoxContainer/VBoxContainer" index="2"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+
+[node name="VBoxContainerBot" type="VBoxContainer" parent="scoreboard3D2/SubViewportContainer/SubViewport/Control/VBoxContainer/HBoxContainer" index="1"]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="Player" type="Label" parent="scoreboard3D2/SubViewportContainer/SubViewport/Control/VBoxContainer/HBoxContainer/VBoxContainerBot" index="0"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "BOT"
+
+[node name="BallType" type="Label" parent="scoreboard3D2/SubViewportContainer/SubViewport/Control/VBoxContainer/HBoxContainer/VBoxContainerBot" index="1"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+
+[node name="score" type="Label" parent="scoreboard3D2/SubViewportContainer/SubViewport/Control/VBoxContainer/HBoxContainer/VBoxContainerBot" index="2"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="scoreboard3D2" index="1"]
+transform = Transform3D(-4.371139e-08, 1, 0, 4.371139e-08, 1.9106855e-15, -1, -1, -4.371139e-08, -4.371139e-08, -4.481945, 0.73800755, -3.4506068)
+mesh = SubResource("PlaneMesh_miobi")
+surface_material_override/0 = SubResource("StandardMaterial3D_m02e4")
+
+[node name="howtoplay3D" type="Node3D" parent="." index="8"]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.0034318, 1, 1.4976919)
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="howtoplay3D" index="0"]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="SubViewport" type="SubViewport" parent="howtoplay3D/SubViewportContainer" index="0"]
+handle_input_locally = false
+size = Vector2i(540, 552)
+render_target_update_mode = 4
+
+[node name="Control" type="Control" parent="howtoplay3D/SubViewportContainer/SubViewport" index="0"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ColorRect" type="ColorRect" parent="howtoplay3D/SubViewportContainer/SubViewport/Control" index="0"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 550.0
+offset_bottom = 551.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0.14651838, 0.28351453, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="howtoplay3D/SubViewportContainer/SubViewport/Control" index="1"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 41.0
+offset_top = 8.0
+offset_right = 463.0
+offset_bottom = 502.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HSeparator2" type="HSeparator" parent="howtoplay3D/SubViewportContainer/SubViewport/Control/VBoxContainer" index="0"]
+layout_mode = 2
+
+[node name="turn" type="Label" parent="howtoplay3D/SubViewportContainer/SubViewport/Control/VBoxContainer" index="1"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "HOW TO PLAY:"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="howtoplay3D/SubViewportContainer/SubViewport/Control/VBoxContainer" index="2"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="howtoplay3D/SubViewportContainer/SubViewport/Control/VBoxContainer" index="3"]
+layout_mode = 2
+theme_override_constants/separation = 150
+alignment = 1
+
+[node name="Player" type="Label" parent="howtoplay3D/SubViewportContainer/SubViewport/Control/VBoxContainer/HBoxContainer" index="0"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Grab the cue (stick) with one hand
+to move it freely.
+Note: hits with one hand
+do not count as a turn.
+
+Use both hands to
+aim with precision.
+
+Hold the front hand trigger
+to lock the direction and
+slide back to strike."
+horizontal_alignment = 1
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="howtoplay3D" index="1"]
+transform = Transform3D(-1, -8.742278e-08, -4.371139e-08, 4.371139e-08, 1.9106855e-15, -1, 8.742278e-08, -1, 1.9106853e-15, -0.98362327, 0.73800755, 9.481285)
+mesh = SubResource("PlaneMesh_jwofx")
+surface_material_override/0 = SubResource("StandardMaterial3D_2m2tq")
+
+[node name="Area3D" type="Area3D" parent="." index="9"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 1.0959913, -0.35730398)
+collision_mask = 4
+script = ExtResource("11_vu5sp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2456284, -1.7251587, -0.019168884)
+shape = SubResource("BoxShape3D_jwofx")
 
 [editable path="XROrigin3D/LeftHand/CollisionHandLeft/LeftHand"]
 [editable path="XROrigin3D/LeftHand/CollisionHandLeft/LeftHand/Hand_Nails_low_L"]
