@@ -1,78 +1,77 @@
-# Godot XR Template
+# BilliardsVR
 
-![GitHub forks](https://img.shields.io/github/forks/godotvr/godot-xr-template?style=plastic)
-![GitHub Repo stars](https://img.shields.io/github/stars/godotvr/godot-xr-template?style=plastic)
-![GitHub contributors](https://img.shields.io/github/contributors/godotvr/godot-xr-template?style=plastic)
-![GitHub](https://img.shields.io/github/license/godotvr/godot-xr-template?style=plastic)
+A virtual reality 8-ball pool game developed with [Godot Engine](https://godotengine.org/) and [Godot XR Tools](https://github.com/GodotVR/godot-xr-tools), built on top of [Godot XR Template](https://github.com/GodotVR/godot-xr-template).
 
-This repository contains a template Godot project for building a simple VR game.
+Play a full game of 8-ball against a bot opponent, using your VR controllers to physically grip and shoot the cue.
 
+---
 
-## Versions
+## Controls
 
-Official releases are tagged and can be found [here](https://github.com/GodotVR/godot-xr-template/releases).
+- **One hand** — grab the cue to move it freely. Hits with one hand do not count as a turn.
+- **Two hands** — aim with precision. The cue direction is calculated from the line between both hands.
+- **Front hand trigger** — locks the cue direction. Slide the rear hand back and forward to strike.
 
-The following branches are in active development:
-|  Branch  |  Description                  |  Godot version  |
-|----------|-------------------------------|-----------------|
-|   main   | Current development branch    |  Godot 4.6+     |
-|    4.2   | Godot 4.2 development branch  |  Godot 4.2-4.5  |
-|    4.1   | Godot 4.1 development branch  |  Godot 4.1      |
-|    3.x   | Godot 3.x development branch  |  Godot 3.5+     |
+---
 
+## Rules
 
-# Assets
+Standard 8-ball rules apply:
 
-This project uses the following assets:
- - [Godot XR Tools](https://godotengine.org/asset-library/asset/1515)
- - [OpenXR Vendors](https://github.com/GodotVR/godot_openxr_vendors)
+- 16 balls total: 1 cue ball, 7 solids (1–7), 7 stripes (9–15), and the 8 ball.
+- Ball type (solids or stripes) is assigned to each player on the first pocketed ball.
+- Pocket all your balls, then pocket the 8 ball to win.
+- Pocketing the 8 ball before clearing your balls loses the game.
+- Pocketing the cue ball is a foul — the cue ball respawns and the turn passes to the opponent.
 
-> [!NOTE]
-> OpenXR Vendors is not included in the repo but will be downloaded by CI scripts.
-> When cloning this repository, manually download the version correct for the version of
-> Godot you are using.
+---
 
-# Getting Started
+## Bot opponent
 
-Start by downloading this asset from github; or by installing it from the Godot
-Asset Library.
+The bot evaluates every combination of its balls and pockets each turn. For each candidate shot it:
 
-The game should be playable with a splash screen and two example scenes the player
-can move between.
+1. Calculates the ideal contact point on the target ball.
+2. Checks the cue ball → contact point path is clear.
+3. Checks the target ball → pocket path is clear.
+4. Scores the shot by angle quality and distances.
 
-The game should be customized by:
- - Modifying the splash-screen texture to represent the game
- - Modifying the icon.png for the game
- - Add game state variables to the game_state.gd singleton class
- - Replacing the demo zones with zones suitable to the game
+If no valid shot is found, the bot hits in a random direction.
 
+---
 
-# Exporting to Android
+## Project structure
 
-The template contains a copy of the XR loaders plugin
-and preconfigured exports for android based headsets that support OpenXR.
+| Script | Description |
+|---|---|
+| `palo.gd` | Cue logic: two-hand grab, orientation, trigger lock, tip collision |
+| `bola.gd` | Ball properties: number, cue ball flag, out-of-bounds flag |
+| `pocket.gd` | Pocket detection: emits `ball_pocketed` signal |
+| `out_of_bounds.gd` | Detects balls falling off the table and respawns/removes them |
+| `scoreboard.gd` | Real-time scoreboard rendered on a 3D panel via SubViewport |
+| `game_manager.gd` | Autoload singleton: turn logic, scoring, fouls, win condition, bot |
 
-Before this can be used you do need to install the android build template.
-Select the menu `Editor->Manage Export Templates...` to download the templates.
-Select the menu `Project->Install Android Build Template...` to install the template.
+---
 
-Make sure you set the correct entry in the export templates to runable
-if you want to use one click deploy to your device.
+## Assets
 
-Please refer to the official documentation for Godots prerequisits for exporting to android:
-https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_android.html
+| Asset | Source |
+|---|---|
+| Pool cue | [Fab by Epic Games](https://www.fab.com/listings/671be8f7-b25e-4809-ba14-838917f1dda3) by *plaggy* |
+| Pool table | [Free3D](https://free3d.com/3d-model/pool-table-27088.html) by *peterdavidmchugh* |
+| Pool balls | [Free3D](https://free3d.com/3d-model/pool-balls-v1--919001.html) by *printable_models* |
 
-# Recommended Asset Locations
+Wall textures generated procedurally with Godot's `NoiseTexture2D`.
 
-Common areas to find assets are:
- - [Godot Asset Library](https://godotengine.org/asset-library/asset)
- - [AmbientCG](https://ambientcg.com/) for object and sky textures
- - [FreePD.com](https://freepd.com/) for sound tracks
- - [FreeSound](https://freesound.org/) for sound effects
- - [Kenney.nl](https://kenney.nl/) 
+---
 
+## Built with
 
-# More Information
+- [Godot Engine](https://godotengine.org/)
+- [Godot XR Tools](https://github.com/GodotVR/godot-xr-tools)
+- [Godot XR Template](https://github.com/GodotVR/godot-xr-template)
 
-Information on the Godot XR Tools can be found on [the website](https://godotvr.github.io/godot-xr-tools/).
+---
 
+## Authors
+
+Mikel Ezquerro · Ander Berruezo — Realidad Virtual y Aumentada
